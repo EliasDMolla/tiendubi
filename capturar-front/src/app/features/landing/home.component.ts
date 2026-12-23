@@ -139,7 +139,10 @@ export class HomeComponent implements OnDestroy {
       ]
     };
 
-    const script = this.head.ownerDocument.createElement('script');
+    const script =
+      this.head.querySelector<HTMLScriptElement>('script[data-tiendubi-schema]') ??
+      this.head.ownerDocument.createElement('script');
+    script.setAttribute('data-tiendubi-schema', '');
     script.type = 'application/ld+json';
     script.text = JSON.stringify(schema).replace(/</g, '\\u003c');
     this.head.appendChild(script);

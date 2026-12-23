@@ -37,7 +37,8 @@ export function useLandingSeo({ title, description, url, image, schema }: Landin
   link.setAttribute('rel', 'canonical');
   link.setAttribute('href', url);
   doc.head.appendChild(link);
-  const script = doc.createElement('script');
+  const script = doc.head.querySelector<HTMLScriptElement>('script[data-tiendubi-schema]') ?? doc.createElement('script');
+  script.setAttribute('data-tiendubi-schema', '');
   script.type = 'application/ld+json';
   script.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
   doc.head.appendChild(script);

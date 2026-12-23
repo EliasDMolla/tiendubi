@@ -472,7 +472,9 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private appendStructuredDataScript(payload: object): HTMLScriptElement {
-    const script = this.document.createElement('script');
+    const script = this.document.head.querySelector<HTMLScriptElement>('script[data-tiendubi-schema]')
+      ?? this.document.createElement('script');
+    script.setAttribute('data-tiendubi-schema', '');
     script.type = 'application/ld+json';
     script.text = JSON.stringify(payload);
     this.document.head.appendChild(script);
