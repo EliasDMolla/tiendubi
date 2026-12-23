@@ -101,4 +101,35 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create('/auth?view=register&publicSlug=ventas-online');
     expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
   });
+
+  it('applies multiproduct SEO and structured data to the home page', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const page = harness.routeNativeElement!;
+
+    expect(page.querySelectorAll('h1').length).toBe(1);
+    expect(page.querySelector('h1')!.textContent).toContain(
+      'Sistemas de gestión y soluciones digitales'
+    );
+
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
+      'Soluciones para gestionar comercios'
+    );
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://tiendubi.com/'
+    );
+
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    const graph = JSON.parse(schema!.textContent!)['@graph'] as Array<{
+      '@type'?: string;
+      name?: string;
+      itemListElement?: unknown[];
+    }>;
+    const organization = graph.find((node) => node['@type'] === 'Organization');
+    const itemList = graph.find((node) => node['@type'] === 'ItemList');
+
+    expect(organization?.name).toBe('Tiendubi');
+    expect(itemList).toBeTruthy();
+    expect(itemList!.itemListElement?.length).toBe(5);
+  });
+
 });

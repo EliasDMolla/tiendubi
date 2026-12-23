@@ -8,19 +8,26 @@
 
   <main>
     <div class="intro">
-      <h1>Soluciones digitales <span>para tu negocio.</span></h1>
-      <p>Elegí la herramienta que necesitás para vender, organizar tus cuentas o gestionar tu actividad profesional.</p>
+      <h1>Sistemas de gestión y <span>soluciones digitales</span> para tu negocio.</h1>
+      <p>Encontrá las herramientas que necesitás para administrar tu comercio, organizar tus finanzas, gestionar propiedades, vender online o digitalizar tu empresa.</p>
     </div>
     <nav aria-label="Soluciones">
-      @for (product of products; track product.href) {
-        <a class="solution" [href]="product.href">
+      @for (product of products; track product.key) {
+        <a class="solution" [href]="product.href"
+           [attr.target]="product.external ? '_blank' : null"
+           [attr.rel]="product.external ? 'noopener noreferrer' : null">
           <i class="icon" [data-lucide]="product.icon"></i>
-          <div>
-            <h2>{{ product.name }}</h2>
-            <p>{{ product.detail }}</p>
-            <span class="provider">{{ product.external ? 'Ver en OrdenApp' : 'Ver en Tiendubi' }}</span>
+          <div class="body">
+            <h2>{{ product.heading }}</h2>
+            <p class="detail">{{ product.detail }}</p>
+            <ul class="benefits">
+              @for (benefit of product.benefits; track benefit) {
+                <li>{{ benefit }}</li>
+              }
+            </ul>
+            <p class="audience"><strong>Ideal para:</strong> {{ product.audience }}</p>
+            <span class="cta">{{ product.cta }} <i [data-lucide]="product.external ? 'external-link' : 'arrow-right'"></i></span>
           </div>
-          <i class="arrow" [data-lucide]="product.external ? 'external-link' : 'arrow-right'"></i>
         </a>
       }
     </nav>
@@ -35,13 +42,15 @@
       <a class="whatsapp" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
         <i data-lucide="message-circle"></i> Hablar por WhatsApp
       </a>
-      <a href="tel:+5493517734881">+54 9 351 773-4881</a>
+      <a href="tel:+5493517734881">{{ whatsappDisplay }}</a>
     </div>
   </section>
 
   <footer>
     <div class="links">
-      <strong>Tiendubi</strong>
+      <strong>Soluciones</strong>
+      <a href="/comercios">Sistema de gestión para comercios</a>
+      <a href="/ventas-online">Plataforma de ventas online</a>
       <a href="/ventas-online#planes">Planes de Ventas online</a>
       <a href="/auth?view=register">Crear cuenta en Tiendubi</a>
       <a href="/#contacto-tiendubi">Contacto</a>
@@ -49,6 +58,9 @@
     </div>
     <div class="links">
       <strong>OrdenApp</strong>
+      <a href="https://ordenapp.ar/finanzas">Software de gestión financiera</a>
+      <a href="https://ordenapp.ar/inmobiliaria">Sistema de gestión inmobiliaria</a>
+      <a href="https://ordenapp.ar/empresas">Desarrollo de software para empresas</a>
       <a href="https://ordenapp.ar/recursos/">Recursos</a>
       <a href="https://ordenapp.ar/politica-de-privacidad">Privacidad</a>
       <a href="https://ordenapp.ar/terminos-y-condiciones">Términos</a>

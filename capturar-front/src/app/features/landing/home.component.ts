@@ -1,6 +1,7 @@
-import { Component, DOCUMENT, inject, OnDestroy } from '@angular/core';
+import { DOCUMENT, Component, OnDestroy, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { LucideIconDirective } from '../../core/icons/lucide-icon.directive';
+import { brand, ordenApp, productSolutions } from './brand.config';
 
 @Component({
   selector: 'app-home',
@@ -9,48 +10,138 @@ import { LucideIconDirective } from '../../core/icons/lucide-icon.directive';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnDestroy {
-  readonly whatsappUrl = 'https://wa.me/5493517734881?text=' + encodeURIComponent(
+  readonly products = productSolutions;
+
+  readonly whatsappUrl = brand.whatsapp + '?text=' + encodeURIComponent(
     '¡Hola! Estoy interesado en Tiendubi y me gustaría recibir más información.'
   );
 
-  readonly products = [
-    { name: 'Comercio', icon: 'store', external: false,
-      href: '/comercios',
-      detail: 'Controlá ventas, stock y caja. Organizá pedidos, gestioná proveedores y consultá tus ganancias.' },
-    { name: 'Finanzas', icon: 'wallet', external: true,
-      href: 'https://ordenapp.ar/finanzas',
-      detail: 'Registrá ingresos y gastos, armá presupuestos y llevá tus cuentas corrientes.' },
-    { name: 'Inmobiliaria', icon: 'building-2', external: true,
-      href: 'https://ordenapp.ar/inmobiliaria',
-      detail: 'Administrá propiedades, seguí los vencimientos de contratos y controlá el cobro de alquileres.' },
-    { name: 'Ventas online', icon: 'shopping-bag', external: false,
-      href: '/ventas-online',
-      detail: 'Vendé productos digitales y servicios, recibí reservas y cobrá con Mercado Pago desde un solo link.' },
-    { name: 'Empresas', icon: 'code-2', external: true,
-      href: 'https://ordenapp.ar/empresas',
-      detail: 'Automatizá tareas repetitivas y conectá las herramientas de tu equipo con software a medida.' }
-  ];
+  readonly whatsappDisplay = brand.phoneDisplay;
 
+  private readonly meta = inject(Meta);
+  private readonly titles = inject(Title);
   private readonly head = inject(DOCUMENT).head;
+  private schemaScript: HTMLScriptElement | null = null;
 
   constructor() {
-    const title = 'Tiendubi | Soluciones para negocios y profesionales';
-    const description = 'Gestioná tu comercio, finanzas e inmobiliaria, vendé online o buscá software a medida para tu empresa con Tiendubi y OrdenApp.';
-    const meta = inject(Meta);
-    inject(Title).setTitle(title);
-    meta.updateTag({ name: 'description', content: description });
-    meta.updateTag({ property: 'og:title', content: title });
-    meta.updateTag({ property: 'og:description', content: description });
-    meta.updateTag({ property: 'og:url', content: 'https://tiendubi.com/' });
-    meta.updateTag({ name: 'twitter:title', content: title });
-    meta.updateTag({ name: 'twitter:description', content: description });
-    const link = this.head.querySelector('link[rel="canonical"]') ?? this.head.ownerDocument.createElement('link');
-    link.setAttribute('rel', 'canonical');
-    link.setAttribute('href', 'https://tiendubi.com/');
-    this.head.appendChild(link);
+    this.applySeo();
   }
 
   ngOnDestroy(): void {
     this.head.querySelector('link[rel="canonical"]')?.remove();
+    this.schemaScript?.remove();
+    this.schemaScript = null;
+  }
+
+  private applySeo(): void {
+    const title = brand.homeTitle;
+    const description = brand.homeDescription;
+    const image = brand.ogImage;
+    const imageAlt = 'Tiendubi — sistemas de gestión y soluciones digitales para negocios';
+
+    this.titles.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({
+      name: 'robots',
+      content: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    });
+
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:site_name', content: brand.name });
+    this.meta.updateTag({ property: 'og:locale', content: brand.locale });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ property: 'og:url', content: brand.url });
+    this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:type', content: 'image/png' });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: imageAlt });
+
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ name: 'twitter:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: imageAlt });
+
+    this.setCanonical(brand.url);
+    this.setStructuredData(title, description);
+  }
+
+  private setCanonical(url: string): void {
+    const link =
+      this.head.querySelector('link[rel="canonical"]') ?? this.head.ownerDocument.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', url);
+    this.head.appendChild(link);
+  }
+
+  private setStructuredData(title: string, description: string): void {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${brand.url}#organization`,
+          name: brand.name,
+          url: brand.url,
+          logo: { '@type': 'ImageObject', url: brand.logo },
+          description,
+          areaServed: { '@type': 'Country', name: brand.serviceArea },
+          contactPoint: {
+            '@type': 'ContactPoint',
+            telephone: brand.phone,
+            contactType: 'customer service',
+            availableLanguage: [brand.language]
+          }
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${brand.url}#website`,
+          name: brand.name,
+          url: brand.url,
+          inLanguage: brand.language,
+          publisher: { '@id': `${brand.url}#organization` },
+          description
+        },
+        {
+          '@type': 'WebPage',
+          '@id': `${brand.url}#webpage`,
+          name: title,
+          url: brand.url,
+          inLanguage: brand.language,
+          isPartOf: { '@id': `${brand.url}#website` },
+          about: { '@id': `${brand.url}#organization` },
+          mainEntity: { '@id': `${brand.url}#soluciones` }
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${brand.url}#soluciones`,
+          name: 'Soluciones de Tiendubi',
+          itemListElement: productSolutions.map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Service',
+              name: product.heading,
+              url: new URL(product.href, brand.url).href,
+              description: product.detail,
+              provider:
+                product.provider === 'Tiendubi'
+                  ? { '@id': `${brand.url}#organization` }
+                  : { '@type': 'Organization', name: ordenApp.name, url: ordenApp.url },
+              areaServed: { '@type': 'Country', name: brand.serviceArea },
+              audience: { '@type': 'Audience', audienceType: product.audience }
+            }
+          }))
+        }
+      ]
+    };
+
+    const script = this.head.ownerDocument.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(schema).replace(/</g, '\\u003c');
+    this.head.appendChild(script);
+    this.schemaScript = script;
   }
 }

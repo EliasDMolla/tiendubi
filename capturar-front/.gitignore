@@ -41,3 +41,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local build and test logs
+/build.log
+/build-out.txt
+/test-out.txt

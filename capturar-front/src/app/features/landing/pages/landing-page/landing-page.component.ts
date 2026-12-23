@@ -341,7 +341,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
     const title = 'Tiendubi | Vendé desde un solo link';
     const description =
       'Cobrá con Mercado Pago, recibí reservas y entregá productos digitales desde un link para Instagram y WhatsApp.';
-    const imageUrl = 'https://tiendubi.com/tiendubi-og.png';
+    const imageUrl = 'https://tiendubi.com/tiendubi-ventas-online-og.png';
 
     this.title.setTitle(title);
 
