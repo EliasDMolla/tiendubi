@@ -5,6 +5,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../../core/auth/auth.service';
 type AuthView = 'login' | 'register' | 'forgot';
 
+const reservedSlugs = new Set(['ventas-online', 'comercios']);
+
 @Component({
   selector: 'app-auth-page',
   standalone: true,
@@ -289,6 +291,8 @@ export class AuthPageComponent implements OnInit, OnDestroy {
       return 'Ingresa un email válido';
     }
 
+    if (reservedSlugs.has(publicSlug.toLowerCase())) return 'Ese nombre ya está reservado';
+
     if (!/^[a-z0-9][a-z0-9-_]{1,39}$/.test(publicSlug)) {
       return 'El nombre público debe tener entre 2 y 40 caracteres, usando letras, números, guiones o guion bajo';
     }
@@ -324,6 +328,11 @@ export class AuthPageComponent implements OnInit, OnDestroy {
 
     const publicSlug = this.registerPublicSlug.trim().toLowerCase();
     if (!/^[a-z0-9][a-z0-9-_]{1,39}$/.test(publicSlug)) {
+      return;
+    }
+
+    if (reservedSlugs.has(publicSlug)) {
+      this.publicSlugAvailable = false;
       return;
     }
 

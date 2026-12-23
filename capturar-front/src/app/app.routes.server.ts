@@ -5,6 +5,8 @@ export const serverRoutes: ServerRoute[] = [
     path: '',
     renderMode: RenderMode.Prerender
   },
+  { path: 'comercios', renderMode: RenderMode.Prerender },
+  { path: 'ventas-online', renderMode: RenderMode.Prerender },
   // Las futuras landing SEO públicas deben declararse aquí con RenderMode.Prerender.
   {
     path: '**',

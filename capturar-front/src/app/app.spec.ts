@@ -1,10 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { routes } from './app.routes';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 
@@ -14,10 +20,85 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, capturar-front');
+  it('shows the five products and identifies external links', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('nav a'));
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/comercios', 'https://ordenapp.ar/finanzas',
+      'https://ordenapp.ar/inmobiliaria', '/ventas-online', 'https://ordenapp.ar/empresas'
+    ]);
+    for (const link of links) {
+      expect(link.textContent).toContain(link.host === location.host ? 'Tiendubi' : 'OrdenApp');
+    }
+  });
+
+  it('keeps old pricing links and switches canonical URLs', async () => {
+    const harness = await RouterTestingHarness.create('/?ref=test#planes');
+    expect(TestBed.inject(Router).url).toBe('/ventas-online?ref=test#planes');
+    expect(harness.routeNativeElement!.querySelector('#planes')).toBeTruthy();
+    const canonical = () => document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    expect(canonical()).toBe('https://tiendubi.com/ventas-online');
+    await harness.navigateByUrl('/');
+    expect(canonical()).toBe('https://tiendubi.com/');
+  });
+
+  for (const path of ['comercio', 'finanzas', 'inmobiliaria', 'empresas', 'comercios/item/42', 'ventas-online/item/42', 'marca/evento/42']) {
+    it('preserves public navigation for /' + path, async () => {
+      await RouterTestingHarness.create('/' + path);
+      const router = TestBed.inject(Router);
+      expect(router.routerState.snapshot.root.firstChild?.firstChild?.params['slug']).toBe(path.split('/')[0]);
+    });
+  }
+
+  it('closes the Commerce menu without cancelling native section navigation', async () => {
+    const harness = await RouterTestingHarness.create('/comercios');
+    const page = harness.routeNativeElement!;
+    const nav = page.querySelector('nav')!;
+    const menu = page.querySelector<HTMLButtonElement>('.menu')!;
+    for (const id of ['funcionalidades', 'capturas', 'rubros', 'precio', 'contacto']) {
+      menu.click();
+      harness.detectChanges();
+      expect(nav.classList.contains('open')).toBeTrue();
+      const link = nav.querySelector<HTMLAnchorElement>(`a[href="/comercios#${id}"]`)!;
+      expect(page.querySelector(link.hash)).toBeTruthy();
+      // Inspect the result of Angular's handlers before stopping the browser in Karma.
+      const inspect = jasmine.createSpy().and.callFake((e: Event) => {
+        expect(e.defaultPrevented).toBeFalse();
+        e.preventDefault();
+      });
+      page.addEventListener('click', inspect, { once: true });
+      link.click();
+      harness.detectChanges();
+      expect(inspect).toHaveBeenCalled();
+      expect(nav.classList.contains('open')).toBeFalse();
+    }
+  });
+
+  it('opens Commerce locally with plans, gallery and trial', async () => {
+    const harness = await RouterTestingHarness.create('/comercios');
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#precio')).toBeTruthy();
+    expect(page.querySelectorAll('h1').length).toBe(1);
+    expect(page.querySelectorAll('#rubros h3').length).toBe(9);
+    expect(page.querySelectorAll('details').length).toBeGreaterThan(10);
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    expect(JSON.parse(schema!.textContent!).mainEntity.offers.price).toBe(9999);
+    const events: unknown[] = [];
+    page.addEventListener('tiendubi:landing-click', e => events.push((e as CustomEvent).detail));
+    const demo = page.querySelector<HTMLAnchorElement>('.hero a[href^="https://wa.me/"]')!;
+    demo.addEventListener('click', e => e.preventDefault());
+    demo.click();
+    expect(events).toEqual([{ product: 'comercios', action: 'demo', placement: 'hero' }]);
+    expect(page.querySelectorAll('#capturas button').length).toBe(6);
+    expect(page.querySelector('a[href*="register?mode=commerce"]')).toBeTruthy();
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/comercios');
+    await harness.navigateByUrl('/auth?view=register&publicSlug=comercios');
+    expect(schema!.isConnected).toBeFalse();
+    expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
+  });
+
+  it('reserves the sales page during registration', async () => {
+    const harness = await RouterTestingHarness.create('/auth?view=register&publicSlug=ventas-online');
+    expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
   });
 });

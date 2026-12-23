@@ -1,8 +1,27 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+
+const salesSections = ['inicio', 'contenido', 'crear-link', 'como-funciona', 'posibilidades', 'beneficios', 'planes', 'preguntas', 'contacto'];
 
 export const routes: Routes = [
 	{
 		path: '',
+		pathMatch: 'full',
+		canActivate: [(route) => {
+			const { fragment, queryParams } = route;
+			return fragment && salesSections.includes(fragment)
+				? inject(Router).createUrlTree(['/ventas-online'], { fragment, queryParams })
+				: true;
+		}],
+		loadComponent: () => import('./features/landing/home.component').then(m => m.HomeComponent)
+	},
+	{
+		path: 'comercios',
+		pathMatch: 'full',
+		loadComponent: () => import('./features/landing/commerce.component').then((module) => module.CommerceComponent)
+	},
+	{
+		path: 'ventas-online',
 		pathMatch: 'full',
 		loadComponent: () =>
 			import('./features/landing/pages/landing-page/landing-page.component').then(
@@ -16,7 +35,7 @@ export const routes: Routes = [
 				(module) => module.VerifyEmailPageComponent
 			)
 	},
-	{ path: 'landing', redirectTo: '', pathMatch: 'full' },
+	{ path: 'landing', redirectTo: 'ventas-online', pathMatch: 'full' },
 	{
 		path: 'reset-password',
 		loadComponent: () =>

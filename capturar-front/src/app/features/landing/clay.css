@@ -1,0 +1,58 @@
+:host {
+  --radius: 1.25rem;
+  --background: oklch(0.975 0.012 75);
+  --foreground: oklch(0.34 0.025 290);
+  --card: oklch(0.995 0.004 75);
+  --card-foreground: oklch(0.34 0.025 290);
+  --primary: oklch(0.65 0.12 273);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.86 0.075 145);
+  --muted: oklch(0.94 0.018 76);
+  --muted-foreground: oklch(0.52 0.025 290);
+  --accent: oklch(0.79 0.11 12);
+  --accent-foreground: oklch(0.29 0.025 290);
+  --accent-strong: oklch(0.6 0.18 22);
+  --sage: oklch(0.78 0.085 145);
+  --butter: oklch(0.88 0.11 85);
+  --butter-strong: oklch(0.61 0.13 74);
+  --border: oklch(0.84 0.025 290);
+  --input: oklch(0.9 0.02 76);
+  --ring: oklch(0.65 0.12 273);
+
+  --shadow-clay: 0 24px 40px -20px color-mix(in oklab, var(--primary) 45%, transparent),
+    inset 0 2px 0 color-mix(in oklab, var(--card) 65%, transparent);
+  --shadow-tile: 0 18px 30px -18px color-mix(in oklab, var(--foreground) 35%, transparent),
+    inset 0 2px 0 color-mix(in oklab, var(--card) 55%, transparent);
+  --shadow-button: 0 12px 20px -10px color-mix(in oklab, var(--primary) 70%, transparent),
+    inset 0 2px 0 color-mix(in oklab, var(--card) 50%, transparent);
+
+  display: block;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Nunito', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.clay {
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-clay);
+}
+
+.clay-tile {
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-tile);
+}
+
+.clay-button {
+  border-radius: 999px;
+  box-shadow: var(--shadow-button);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.clay-button:hover {
+  transform: translateY(-2px);
+}

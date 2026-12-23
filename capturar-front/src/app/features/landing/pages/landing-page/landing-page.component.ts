@@ -337,7 +337,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private applySeoTags(): void {
-    const canonicalUrl = 'https://tiendubi.com/';
+    const canonicalUrl = 'https://tiendubi.com/ventas-online';
     const title = 'Tiendubi | Vendé desde un solo link';
     const description =
       'Cobrá con Mercado Pago, recibí reservas y entregá productos digitales desde un link para Instagram y WhatsApp.';
@@ -408,9 +408,9 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
       '@graph': [
         {
           '@type': 'Organization',
-          '@id': `${canonicalUrl}#organization`,
+          '@id': `https://tiendubi.com/#organization`,
           name: 'Tiendubi',
-          url: canonicalUrl,
+          url: 'https://tiendubi.com/',
           logo: {
             '@type': 'ImageObject',
             url: 'https://tiendubi.com/tiendubi-icon.svg'
@@ -418,11 +418,11 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
         },
         {
           '@type': 'WebSite',
-          '@id': `${canonicalUrl}#website`,
+          '@id': `https://tiendubi.com/#website`,
           name: 'Tiendubi',
-          url: canonicalUrl,
+          url: 'https://tiendubi.com/',
           inLanguage: 'es-AR',
-          publisher: { '@id': `${canonicalUrl}#organization` },
+          publisher: { '@id': `https://tiendubi.com/#organization` },
           description
         },
         {
@@ -457,7 +457,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
               description: 'Plan mensual con más capacidad, automatizaciones y recursos ilimitados.'
             }
           ],
-          provider: { '@id': `${canonicalUrl}#organization` }
+          provider: { '@id': `https://tiendubi.com/#organization` }
         },
         {
           '@type': 'FAQPage',

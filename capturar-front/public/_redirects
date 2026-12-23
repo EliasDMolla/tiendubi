@@ -1,4 +1,6 @@
 https://www.tiendubi.com/* https://tiendubi.com/:splat 301!
-/landing / 301
+/landing /ventas-online 302
+/ventas-online /ventas-online/index.html 200
+/comercios /comercios/index.html 200
 / /index.html 200
 /* /index.csr.html 200

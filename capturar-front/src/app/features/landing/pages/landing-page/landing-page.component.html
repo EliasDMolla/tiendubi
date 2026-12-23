@@ -1,19 +1,19 @@
 <div class="min-h-screen overflow-hidden bg-background text-foreground antialiased">
-  <a href="#contenido" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background focus:translate-y-0">Ir al contenido</a>
+  <a href="/ventas-online#contenido" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background focus:translate-y-0">Ir al contenido</a>
 
   <header class="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-6">
-      <a href="#inicio" class="flex items-center gap-3" aria-label="Tiendubi, inicio">
+      <a href="/" class="flex items-center gap-3" aria-label="Tiendubi, inicio">
         <span class="clay-button grid size-11 place-items-center bg-primary font-display text-xl font-bold text-primary-foreground">T</span>
         <span class="font-display text-2xl font-semibold">Tiendubi</span>
       </a>
 
       <nav aria-label="Navegación principal" class="hidden items-center gap-7 text-sm font-bold text-foreground/70 lg:flex">
-        <a class="transition-colors hover:text-primary" href="#como-funciona" (click)="scrollToSection($event, 'como-funciona')">Cómo funciona</a>
-        <a class="transition-colors hover:text-primary" href="#posibilidades" (click)="scrollToSection($event, 'posibilidades')">Qué podés vender</a>
-        <a class="transition-colors hover:text-primary" href="#beneficios" (click)="scrollToSection($event, 'beneficios')">Por qué Tiendubi</a>
-        <a class="transition-colors hover:text-primary" href="#planes" (click)="scrollToSection($event, 'planes')">Planes</a>
-        <a class="transition-colors hover:text-primary" href="#preguntas" (click)="scrollToSection($event, 'preguntas')">Preguntas</a>
+        <a class="transition-colors hover:text-primary" href="/ventas-online#como-funciona" (click)="scrollToSection($event, 'como-funciona')">Cómo funciona</a>
+        <a class="transition-colors hover:text-primary" href="/ventas-online#posibilidades" (click)="scrollToSection($event, 'posibilidades')">Qué podés vender</a>
+        <a class="transition-colors hover:text-primary" href="/ventas-online#beneficios" (click)="scrollToSection($event, 'beneficios')">Por qué Tiendubi</a>
+        <a class="transition-colors hover:text-primary" href="/ventas-online#planes" (click)="scrollToSection($event, 'planes')">Planes</a>
+        <a class="transition-colors hover:text-primary" href="/ventas-online#preguntas" (click)="scrollToSection($event, 'preguntas')">Preguntas</a>
       </nav>
 
       <div class="hidden items-center gap-3 sm:flex">
@@ -31,7 +31,7 @@
 
     <nav *ngIf="mobileMenuOpen" aria-label="Navegación móvil" class="border-t border-border bg-background px-5 py-4 sm:hidden">
       <div class="mx-auto grid max-w-6xl gap-1 font-bold">
-        <a *ngFor="let item of mobileNav" [href]="'#' + item.id" (click)="scrollToSection($event, item.id)" class="rounded-xl px-3 py-3 hover:bg-muted">{{ item.label }}</a>
+        <a *ngFor="let item of mobileNav" [href]="'/ventas-online#' + item.id" (click)="scrollToSection($event, item.id)" class="rounded-xl px-3 py-3 hover:bg-muted">{{ item.label }}</a>
       </div>
     </nav>
   </header>
@@ -232,7 +232,7 @@
             <ul class="mt-7 space-y-3 text-sm font-semibold text-foreground/70">
               <li *ngFor="let item of planInicialItems" class="flex gap-3"><i data-lucide="check" class="size-5 shrink-0 text-sage" aria-hidden="true"></i>{{ item }}</li>
             </ul>
-            <a href="#crear-link" (click)="scrollToSection($event, 'crear-link')" class="clay-button mt-8 flex justify-center bg-muted px-6 py-4 font-extrabold">Empezar gratis hoy</a>
+            <a href="/ventas-online#crear-link" (click)="scrollToSection($event, 'crear-link')" class="clay-button mt-8 flex justify-center bg-muted px-6 py-4 font-extrabold">Empezar gratis hoy</a>
           </article>
           <article class="clay relative bg-primary p-7 text-primary-foreground sm:p-9">
             <span class="clay-tile absolute -top-4 right-7 bg-accent px-4 py-2 text-xs font-extrabold text-accent-foreground">RECOMENDADO</span>
@@ -243,7 +243,7 @@
             <ul class="mt-7 space-y-3 text-sm font-semibold text-primary-foreground/85">
               <li *ngFor="let item of planProItems" class="flex gap-3"><i data-lucide="check" class="size-5 shrink-0" aria-hidden="true"></i>{{ item }}</li>
             </ul>
-            <a href="#contacto" (click)="scrollToSection($event, 'contacto')" class="clay-button mt-8 flex justify-center bg-background px-6 py-4 font-extrabold text-foreground">Activar Plan Pro</a>
+            <a href="/ventas-online#contacto" (click)="scrollToSection($event, 'contacto')" class="clay-button mt-8 flex justify-center bg-background px-6 py-4 font-extrabold text-foreground">Activar Plan Pro</a>
           </article>
         </div>
       </div>
@@ -310,7 +310,7 @@
       </div>
       <p>© 2026 Tiendubi. Todos los derechos reservados.</p>
       <div class="flex items-center gap-4">
-        <a href="#contacto" (click)="scrollToSection($event, 'contacto')" class="hover:text-foreground">Contacto</a>
+        <a href="/ventas-online#contacto" (click)="scrollToSection($event, 'contacto')" class="hover:text-foreground">Contacto</a>
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-foreground">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>

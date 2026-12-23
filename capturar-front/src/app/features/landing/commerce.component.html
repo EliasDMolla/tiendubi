@@ -1,0 +1,201 @@
+<header>
+  <a class="brand" href="/"><span>T</span> Tiendubi</a>
+  <button class="menu" (keydown.escape)="menuOpen = false" aria-controls="navigation" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">Menú</button>
+  <nav id="navigation" [class.open]="menuOpen" aria-label="Comercio" (click)="closeMenu()">
+    <a href="/comercios#funcionalidades">Funcionalidades</a>
+    <a href="/comercios#capturas">Sistema</a>
+    <a href="/comercios#rubros">Soluciones</a>
+    <a href="/comercios#precio">Precio</a>
+    <a href="/comercios#contacto">Contacto</a>
+    <a class="mobile-login" [href]="links.login" landingAction="login" placement="header" target="_blank" rel="noopener">Ingresar a OrdenApp ↗</a>
+  </nav>
+  <a class="login" [href]="links.login" landingAction="login" placement="header" target="_blank" rel="noopener">
+    Ingresar <i data-lucide="external-link"></i>
+  </a>
+  <a class="primary" [href]="links.trial" landingAction="trial" placement="header" target="_blank" rel="noopener">Probar gratis</a>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <div>
+      <small>Tiendubi Comercio</small>
+      <h1>Sistema de gestión para comercios en Argentina</h1>
+      <p>Gestioná ventas, stock, caja, pedidos, proveedores y ganancias desde tu computadora o celular, sin depender de planillas ni cuadernos.</p>
+      <strong>{{ price }}</strong>
+      <p>7 días gratis. Sin tarjeta ni cobro automático.</p>
+      <div class="actions">
+        <a class="primary" [href]="links.trial" landingAction="trial" placement="hero" target="_blank" rel="noopener">Probar el sistema</a>
+        <a [href]="demo" landingAction="demo" placement="hero">Solicitar demostración</a>
+        <button landingAction="video" placement="hero" (click)="movie.showModal(); video.play()"><i data-lucide="video"></i> Ver video</button>
+      </div>
+      <ul class="benefits"><li>Sin instalaciones</li><li>Desde PC o celular</li><li>Soporte incluido</li></ul>
+      <p class="note">El sistema está disponible a través de OrdenApp. Para ingresar o probarlo necesitás una cuenta de OrdenApp.</p>
+    </div>
+    <div class="preview">
+      <button (click)="selected = screens[0]; viewer.showModal()" aria-label="Ampliar punto de venta">
+        <img class="desktop" width="1903" height="908" src="/comercios-media/punto-de-venta.webp" alt="Productos, carrito y opciones de cobro en el punto de venta de OrdenApp" fetchpriority="high">
+        <img class="tablet" src="/comercios-media/tablet.webp" width="1022" height="824" alt="Punto de venta en tablet">
+        <img class="phone" src="/comercios-media/movil.webp" width="366" height="806" alt="Punto de venta en celular">
+      </button>
+      <div class="shortcuts" role="group" aria-label="Ampliar capturas del sistema">
+        @for (index of [0, 2, 4]; track index) {
+          <button (click)="selected = screens[index]; viewer.showModal()">
+            {{ screens[index][1] }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="precio">
+    <small>Elegí cómo empezar</small>
+    <h2>¿Cuánto cuesta gestionar tu local?</h2>
+    <p>Probá una venta, revisá el stock y hacé un cierre de caja antes de elegir el plan.</p>
+    <div class="grid-two">
+      <article>
+        <small>Plan Base</small>
+        <h3>OrdenApp Comercio</h3>
+        <strong>{{ price }}</strong>
+        <p>7 días gratis. Sin tarjeta.</p>
+        <ul class="checklist">
+          <li>Ventas y punto de venta</li><li>Productos y stock</li>
+          <li>Caja y medios de pago</li><li>Listas de precios</li>
+          <li>Clientes y cuentas corrientes</li><li>Reportes</li>
+          <li>Soporte y actualizaciones</li>
+        </ul>
+        <a class="primary" [href]="links.trial" landingAction="trial" placement="plan" target="_blank" rel="noopener">Probar 7 días en OrdenApp <i data-lucide="external-link"></i></a>
+      </article>
+      <article>
+        <small>Modalidad para empresas</small>
+        <h3>Business</h3>
+        <strong>A medida</strong>
+        <p>Para empresas y distribuidoras con procesos particulares. Contanos cómo trabaja tu equipo y evaluamos la configuración.</p>
+        <a landingAction="contact" placement="business" [href]="links.contact('Quiero consultar por la modalidad Business.')">Consultar por Business →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="capturas">
+    <small>Producto real</small>
+    <h2>Del primer cobro al reporte de ganancias</h2>
+    <p>Elegí una captura para verla en detalle.</p>
+    <div class="gallery">
+      @for (screen of screens; track screen[0]) {
+        <button (click)="selected = screen; viewer.showModal()">
+          <img loading="lazy" [src]="'/comercios-media/' + screen[0] + '.webp'" [alt]="screen[1] + ' en OrdenApp Comercio'">
+          <b>{{ screen[1] }} <i data-lucide="search"></i></b>
+          <span>{{ screen[2] }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="stories" aria-label="Ventas, precios y reportes">
+    @for (story of stories; track story.screen; let i = $index) {
+      <div>
+        <div>
+          <small>0{{ i + 1 }} / {{ story.screen[1] }}</small>
+          <h2>{{ story.title }}</h2>
+          <p>{{ story.screen[2] }}</p>
+          <a href="/comercios#funcionalidades">Ver todas las funciones →</a>
+        </div>
+        <button (click)="selected = story.screen; viewer.showModal()">
+          <img loading="lazy" [src]="'/comercios-media/' + story.screen[0] + '.webp'" [alt]="story.screen[1]">
+        </button>
+      </div>
+    }
+  </section>
+
+  <section id="rubros">
+    <small>Soluciones</small>
+    <h2>¿Cómo se usa en tu rubro?</h2>
+    <div class="grid-two">
+      @for (sector of sectors; track sector[0]; let first = $first) {
+        <article>
+          @if (first) {
+            <img loading="lazy" src="/comercios-media/local.webp" width="1600" height="900" alt="Mostrador y depósito de un comercio">
+            <small>Pedidos desde el celular</small>
+          }
+          <h3>{{ sector[0] }}</h3>
+          <p>{{ sector[1] }}</p>
+          @if (first) {
+            <a [href]="links.contact('Quiero una demo para mi distribuidora de bebidas.')" landingAction="demo" placement="distribution">Ver el circuito de pedidos en una demo →</a>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="funcionalidades">
+    <small>Tiendubi Comercio</small>
+    <h2>Qué podés controlar desde el punto de venta</h2>
+    <div class="features">
+      @for (feature of features; track feature[0]) {
+        <div>
+          <i [data-lucide]="feature[0]"></i>
+          <h3>{{ feature[1] }}</h3>
+          <p>{{ feature[2] }}</p>
+        </div>
+      }
+    </div>
+  </section>
+  <section class="tools">
+    <h2>Cómo cargar y compartir tus productos</h2>
+    <article>
+      <h3>¿Podés importar productos en forma masiva desde Excel?</h3>
+      <p>La importación automática todavía no está disponible. Te orientamos para empezar con tu planilla.</p>
+      <a landingAction="contact" placement="excel" [href]="links.contact('Tengo una planilla de Excel. ¿Cómo puedo empezar?')">Consultar sobre mi planilla →</a>
+    </article>
+    <article>
+      <h3>Consulta de precios por QR</h3>
+      <p>Tus clientes ven fotos, nombres y precios desde el celular. Los costos y las existencias quedan privados.</p>
+      <button (click)="selected = screens[5]; viewer.showModal()">Ver cómo se configura →</button>
+    </article>
+  </section>
+
+  <section>
+    <small>Una venta a crédito</small>
+    <h2>Una venta de $20.000 puede dejar $12.000 en caja</h2>
+    <p>Tenés 10 unidades que te costaron $8.000 cada una. Con un recargo del 25 %, el precio de venta es de $10.000.</p>
+    <div class="gallery">
+      <article><h3>Venta · $20.000</h3><p>Vendés dos unidades a cuenta. Quedan ocho en stock.</p></article>
+      <article><h3>Caja · $12.000</h3><p>El cliente paga una parte en efectivo. Quedan $8.000 por cobrar.</p></article>
+      <article><h3>Margen · 20 %</h3><p>El costo fue de $16.000. La diferencia de $4.000 representa el 20 % de la venta antes de otros gastos.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <small>Soporte incluido</small>
+    <h2>Preguntas frecuentes</h2>
+    <app-landing-faq [questions]="questions" />
+  </section>
+
+  <section id="contacto">
+    <small>Empezá hoy</small>
+    <h2>Probalo con una venta de tu negocio</h2>
+    <p>{{ price }} · 7 días gratis sin tarjeta. Sin cobro automático.</p>
+    <div class="actions">
+      <a class="primary" [href]="links.trial" landingAction="trial" placement="closing" target="_blank" rel="noopener">Probar gratis en OrdenApp <i data-lucide="external-link"></i></a>
+      <a [href]="demo" landingAction="demo" placement="closing">Solicitar una demo por WhatsApp</a>
+    </div>
+    <img loading="lazy" src="/comercios-media/punto-de-venta.webp" width="1903" height="908" alt="Punto de venta de OrdenApp Comercio">
+  </section>
+</main>
+<footer>
+  <a href="/">Tiendubi · Todas las soluciones</a>
+  <a href="/ventas-online">Ventas online y reservas</a>
+  <span>© 2026 Tiendubi · Desarrollado por Techargy</span>
+  <a href="/comercios#inicio">Volver arriba ↑</a>
+</footer>
+
+<dialog #viewer aria-label="Captura del sistema">
+  <button (click)="viewer.close()">Cerrar ×</button>
+  @if (viewer.open) {
+    <img [src]="'/comercios-media/' + selected[0] + '.webp'" [alt]="selected[1]">
+  }
+</dialog>
+<dialog #movie aria-label="Demostración de Comercio" (close)="video.pause()">
+  <button (click)="movie.close()">Cerrar ×</button>
+  <video #video controls playsinline preload="none" src="/comercios-media/comercio.mp4">
+    <track kind="captions" label="Español" srclang="es" src="/comercios-media/comercio.vtt" default>
+  </video>
+</dialog>
