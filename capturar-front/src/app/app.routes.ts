@@ -18,11 +18,13 @@ export const routes: Routes = [
 	{
 		path: 'comercios',
 		pathMatch: 'full',
+		data: { preload: true },
 		loadComponent: () => import('./features/landing/commerce.component').then((module) => module.CommerceComponent)
 	},
 	{
 		path: 'ventas-online',
 		pathMatch: 'full',
+		data: { preload: true },
 		loadComponent: () =>
 			import('./features/landing/pages/landing-page/landing-page.component').then(
 				(module) => module.LandingPageComponent

@@ -1,9 +1,9 @@
 <div class="page">
   <header>
-    <a class="brand" href="/" aria-label="Tiendubi, inicio">
+    <a class="brand" routerLink="/" aria-label="Tiendubi, inicio">
       <span aria-hidden="true">T</span>Tiendubi
     </a>
-    <a class="login" href="/auth">Ingresar <i data-lucide="arrow-right"></i></a>
+    <a class="login" routerLink="/auth">Ingresar <i data-lucide="arrow-right"></i></a>
   </header>
 
   <main>
@@ -13,22 +13,37 @@
     </div>
     <nav aria-label="Soluciones">
       @for (product of products; track product.key) {
-        <a class="solution" [href]="product.href"
-           [attr.target]="product.external ? '_blank' : null"
-           [attr.rel]="product.external ? 'noopener noreferrer' : null">
-          <i class="icon" [data-lucide]="product.icon"></i>
-          <div class="body">
-            <h2>{{ product.heading }}</h2>
-            <p class="detail">{{ product.detail }}</p>
-            <ul class="benefits">
-              @for (benefit of product.benefits; track benefit) {
-                <li>{{ benefit }}</li>
-              }
-            </ul>
-            <p class="audience"><strong>Ideal para:</strong> {{ product.audience }}</p>
-            <span class="cta">{{ product.cta }} <i [data-lucide]="product.external ? 'external-link' : 'arrow-right'"></i></span>
-          </div>
-        </a>
+        @if (product.external) {
+          <a class="solution" [href]="product.href" target="_blank" rel="noopener noreferrer">
+            <i class="icon" [data-lucide]="product.icon"></i>
+            <div class="body">
+              <h2>{{ product.heading }}</h2>
+              <p class="detail">{{ product.detail }}</p>
+              <ul class="benefits">
+                @for (benefit of product.benefits; track benefit) {
+                  <li>{{ benefit }}</li>
+                }
+              </ul>
+              <p class="audience"><strong>Ideal para:</strong> {{ product.audience }}</p>
+              <span class="cta">{{ product.cta }} <i data-lucide="external-link"></i></span>
+            </div>
+          </a>
+        } @else {
+          <a class="solution" [routerLink]="product.href">
+            <i class="icon" [data-lucide]="product.icon"></i>
+            <div class="body">
+              <h2>{{ product.heading }}</h2>
+              <p class="detail">{{ product.detail }}</p>
+              <ul class="benefits">
+                @for (benefit of product.benefits; track benefit) {
+                  <li>{{ benefit }}</li>
+                }
+              </ul>
+              <p class="audience"><strong>Ideal para:</strong> {{ product.audience }}</p>
+              <span class="cta">{{ product.cta }} <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+        }
       }
     </nav>
   </main>
@@ -49,11 +64,11 @@
   <footer>
     <div class="links">
       <strong>Soluciones</strong>
-      <a href="/comercios">Sistema de gestión para comercios</a>
-      <a href="/ventas-online">Plataforma de ventas online</a>
-      <a href="/ventas-online#planes">Planes de Ventas online</a>
-      <a href="/auth?view=register">Crear cuenta en Tiendubi</a>
-      <a href="/#contacto-tiendubi">Contacto</a>
+      <a routerLink="/comercios">Sistema de gestión para comercios</a>
+      <a routerLink="/ventas-online">Plataforma de ventas online</a>
+      <a routerLink="/ventas-online" fragment="planes">Planes de Ventas online</a>
+      <a routerLink="/auth" [queryParams]="{ view: 'register' }">Crear cuenta en Tiendubi</a>
+      <a routerLink="/" fragment="contacto-tiendubi">Contacto</a>
       <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp +54 9 351 773-4881</a>
     </div>
     <div class="links">
