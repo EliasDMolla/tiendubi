@@ -39,7 +39,6 @@ nav { margin: auto; color: #526174; }
   box-shadow: inset 0 3px #ffffff66, 0 8px 16px -10px #798bde;
 }
 a, button, summary { cursor: pointer; }
-a:hover, button:hover { text-decoration: underline; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid #55a7ff; outline-offset: 4px; }
 .login { gap: 6px; font-weight: 700; }
 i { width: 16px; height: 16px; flex-shrink: 0; }
@@ -146,6 +145,7 @@ b { margin: 14px 0 4px; justify-content: space-between; }
 .stories > div:nth-child(even) button { order: -1; }
 .stories img { aspect-ratio: 2.08; object-fit: contain; box-shadow: 0 14px 35px #10233e18; }
 .stories a { color: var(--blue); font-weight: 700; }
+.sector-link { display: block; margin-bottom: 12px; }
 #rubros .grid-two { grid-template-columns: 1fr 1fr; align-items: start; gap: 0 42px; }
 #rubros article:first-child { grid-row: span 4; padding-top: 0; background: #f3f6f8; border: 0; overflow: hidden; }
 #rubros img { width: calc(100% + 80px); max-width: none; margin: 0 -40px 32px; height: 320px; object-fit: cover; }

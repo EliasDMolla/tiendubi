@@ -52,7 +52,7 @@ export const productSolutions: readonly ProductSolution[] = [
       'Controlá ventas, stock y caja. Organizá pedidos, gestioná proveedores y consultá tus ganancias desde tu computadora o celular.',
     benefits: ['Punto de venta', 'Stock y listas de precios', 'Cuentas corrientes y reportes'],
     audience: 'Comercios, distribuidoras y locales con ventas diarias.',
-    cta: 'Conocé Tiendubi Comercio'
+    cta: 'Probá Comercio gratis por 7 días'
   },
   {
     key: 'finanzas',

@@ -28,7 +28,11 @@ describe('App', () => {
       'https://ordenapp.ar/inmobiliaria', '/ventas-online', 'https://ordenapp.ar/empresas'
     ]);
     for (const link of links) {
-      expect(link.textContent).toContain(link.host === location.host ? 'Tiendubi' : 'OrdenApp');
+      if (link.pathname === '/comercios') {
+        expect(link.textContent).toContain('Probá Comercio gratis por 7 días');
+      } else {
+        expect(link.textContent).toContain(link.host === location.host ? 'Tiendubi' : 'OrdenApp');
+      }
     }
   });
 
@@ -95,6 +99,28 @@ describe('App', () => {
     await harness.navigateByUrl('/auth?view=register&publicSlug=comercios');
     expect(schema!.isConnected).toBeFalse();
     expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
+  });
+
+  it('links the four Commerce pages and switches their SEO and calls to action', async () => {
+    const harness = await RouterTestingHarness.create('/comercios');
+    const paths = Array.from(harness.routeNativeElement!.querySelectorAll('#rubros a.sector-link'), a => a.getAttribute('href')!);
+    expect(paths).toEqual(['distribuidoras', 'mayoristas', 'kioscos', 'ferreterias'].map(id => '/comercios/' + id));
+    const titles = new Set<string>();
+    for (const path of paths) {
+      await harness.navigateByUrl(path);
+      const page = harness.routeNativeElement!;
+      const url = 'https://tiendubi.com' + path;
+      titles.add(document.title);
+      expect(page.querySelectorAll('h1').length).toBe(1);
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(url);
+      expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(url);
+      const graph = JSON.parse(document.querySelector('script[data-tiendubi-schema]')!.textContent!)['@graph'];
+      expect(graph[1].itemListElement[2].item).toBe(url);
+      expect(page.querySelector('a[href="https://ordenapp.ar/admin/auth/register?mode=commerce"]')).toBeTruthy();
+      const demo = page.querySelector<HTMLAnchorElement>('.hero a[href^="https://wa.me/"]')!;
+      expect(new URL(demo.href).searchParams.get('text')).toContain(page.querySelector('[aria-current]')!.textContent!.toLowerCase());
+    }
+    expect(titles.size).toBe(4);
   });
 
   it('reserves the sales page during registration', async () => {

@@ -338,7 +338,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private applySeoTags(): void {
     const canonicalUrl = 'https://tiendubi.com/ventas-online';
-    const title = 'Tiendubi | Vendé desde un solo link';
+    const title = 'Vendé por Instagram y WhatsApp con Mercado Pago | Tiendubi';
     const description =
       'Cobrá con Mercado Pago, recibí reservas y entregá productos digitales desde un link para Instagram y WhatsApp.';
     const imageUrl = 'https://tiendubi.com/tiendubi-ventas-online-og.png';
@@ -357,7 +357,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: 'Tiendubi' });
     this.meta.updateTag({ property: 'og:locale', content: 'es_AR' });
-    this.meta.updateTag({ property: 'og:title', content: 'Tiendubi | Tu negocio en un solo link' });
+    this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({
       property: 'og:description',
       content: 'Vendé servicios y productos digitales, cobrá y automatizá entregas desde Instagram y WhatsApp.'
@@ -373,7 +373,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.meta.updateTag({ name: 'twitter:title', content: 'Tiendubi | Tu negocio en un solo link' });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({
       name: 'twitter:description',
       content: 'Vendé servicios y productos digitales, cobrá y automatizá entregas desde Instagram y WhatsApp.'

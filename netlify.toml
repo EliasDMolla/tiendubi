@@ -25,6 +25,26 @@
   status = 200
 
 [[redirects]]
+  from = "/comercios/distribuidoras"
+  to = "/comercios/distribuidoras/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/mayoristas"
+  to = "/comercios/mayoristas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/kioscos"
+  to = "/comercios/kioscos/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/ferreterias"
+  to = "/comercios/ferreterias/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.csr.html"
   status = 200

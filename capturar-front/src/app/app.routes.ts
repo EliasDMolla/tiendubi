@@ -1,3 +1,4 @@
+import { sectors } from './features/landing/sector-paths';
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 
@@ -21,6 +22,11 @@ export const routes: Routes = [
 		data: { preload: true },
 		loadComponent: () => import('./features/landing/commerce.component').then((module) => module.CommerceComponent)
 	},
+	...sectors.map(sector => ({
+		path: 'comercios/' + sector,
+		data: { sector },
+		loadComponent: () => import('./features/landing/sector.component').then(m => m.SectorComponent)
+	})),
 	{
 		path: 'ventas-online',
 		pathMatch: 'full',

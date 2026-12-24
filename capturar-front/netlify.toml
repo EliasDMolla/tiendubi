@@ -8,6 +8,26 @@
   status = 200
 
 [[redirects]]
+  from = "/comercios/distribuidoras"
+  to = "/comercios/distribuidoras/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/mayoristas"
+  to = "/comercios/mayoristas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/kioscos"
+  to = "/comercios/kioscos/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/ferreterias"
+  to = "/comercios/ferreterias/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   # Angular genera index.html con la landing prerenderizada e index.csr.html
   # como shell vacio. Las rutas SPA deben hidratar desde el shell para no

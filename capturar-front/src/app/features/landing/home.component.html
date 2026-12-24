@@ -3,7 +3,17 @@
     <a class="brand" routerLink="/" aria-label="Tiendubi, inicio">
       <span aria-hidden="true">T</span>Tiendubi
     </a>
-    <a class="login" routerLink="/auth">Ingresar <i data-lucide="arrow-right"></i></a>
+    <button class="login" type="button" aria-haspopup="dialog" (click)="access.showModal()">Ingresar <i data-lucide="arrow-right"></i></button>
+    <dialog #access aria-labelledby="access-title" (click)="$event.target === access && access.close()">
+      <div class="choices">
+        <button type="button" aria-label="Cerrar" (click)="access.close()">×</button>
+        <h2 id="access-title">¿A qué producto querés ingresar?</h2>
+        <a [href]="commerceLogin">Comercio <small>OrdenApp</small></a>
+        <a routerLink="/auth" (click)="access.close()">Ventas Online <small>Tiendubi</small></a>
+        <a href="https://ordenapp.ar/admin/auth/login?mode=finance">Finanzas <small>OrdenApp</small></a>
+        <a href="https://ordenapp.ar/admin/auth/login?mode=inmobiliaria">Inmobiliaria <small>OrdenApp</small></a>
+      </div>
+    </dialog>
   </header>
 
   <main>
@@ -29,7 +39,7 @@
             </div>
           </a>
         } @else {
-          <a class="solution" [routerLink]="product.href">
+          <a class="solution" [class.featured]="product.key === 'comercios'" [routerLink]="product.href">
             <i class="icon" [data-lucide]="product.icon"></i>
             <div class="body">
               <h2>{{ product.heading }}</h2>

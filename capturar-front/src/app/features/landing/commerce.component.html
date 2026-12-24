@@ -117,6 +117,9 @@
           }
           <h3>{{ sector[0] }}</h3>
           <p>{{ sector[1] }}</p>
+          @if (sectorPath.get(sector[0]); as path) {
+            <a class="sector-link" [href]="'/comercios/' + path">Ver solución para {{ sector[0].toLowerCase() }} →</a>
+          }
           @if (first) {
             <a [href]="links.contact('Quiero una demo para mi distribuidora de bebidas.')" landingAction="demo" placement="distribution">Ver el circuito de pedidos en una demo →</a>
           }

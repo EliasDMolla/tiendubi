@@ -1,3 +1,4 @@
+import { sectorNames, sectors } from './sector-paths';
 import { afterNextRender, Component, DOCUMENT, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { commerce } from './commerce.config';
@@ -18,15 +19,8 @@ export class CommerceComponent {
   readonly links = commerce;
   readonly price = '$' + commerce.monthlyPrice.toLocaleString('es-AR') + ' ARS/mes';
   readonly demo = commerce.contact('Quiero coordinar una demostración de OrdenApp Comercio.');
-  readonly screens = [
-    ['punto-de-venta', 'Punto de venta', 'Buscá productos, elegí una lista de precios y combiná medios de pago.'],
-    ['historial-ventas', 'Historial de ventas', 'Revisá los importes, las ganancias estimadas y los cobros pendientes.'],
-    ['productos', 'Productos y stock', 'Consultá las existencias por sucursal y registrá compras y ajustes.'],
-    ['listas-de-precios', 'Listas de precios', 'Definí recargos sobre el costo y excepciones para mayoristas y minoristas.'],
-    ['dashboard', 'Reportes', 'Compará ingresos, costos y ganancias estimadas del período.'],
-    ['cuenta-publica', 'Consulta pública', 'Compartí fotos, nombres y precios por enlace o QR sin mostrar costos, stock ni proveedores.']
-  ];
-  selected = this.screens[0];
+  readonly screens = commerce.screens;
+  selected: (typeof commerce.screens)[number] = this.screens[0];
   readonly stories = [
     { screen: this.screens[2], title: '¿Qué tenés que reponer antes del fin de semana?' },
     { screen: this.screens[3], title: 'Un mismo producto, dos precios según el cliente.' },
@@ -42,11 +36,12 @@ export class CommerceComponent {
     ['users', 'Usuarios', 'Accesos para vendedores y administradores.'],
     ['globe', 'Precios por QR', 'Catálogo de consulta sin compras ni pagos.']
   ];
+  readonly sectorPath = new Map<string, string>(sectors.map(key => [sectorNames[key], key]));
   readonly sectors = [
-    ['Distribuidoras de bebidas', 'Tomá el pedido desde el celular con conexión a internet. Elegí la lista del cliente y revisá la mercadería en la sucursal que despacha. Al entregar, convertí el pedido en venta y registrá la cobranza. Consultá por separado el saldo en pesos y los cajones o botellas que faltan devolver.'],
-    ['Mayoristas', 'Si un cliente compra por volumen y paga en dos entregas, aplicá su lista de precios al pedido. Registrá cada cobro en la cuenta corriente y consultá el saldo antes del próximo despacho.'],
-    ['Kioscos y almacenes', 'Buscá el precio en el mostrador, combiná medios de pago y compará el efectivo del turno con lo registrado en caja.'],
-    ['Ferreterías', 'Distinguí tornillos de medidas similares por código. Revisá el último costo antes de cotizar y consultá al proveedor para reponer.'],
+    [sectorNames.distribuidoras, 'Tomá el pedido desde el celular con conexión a internet. Elegí la lista del cliente y revisá la mercadería en la sucursal que despacha. Al entregar, convertí el pedido en venta y registrá la cobranza. Consultá por separado el saldo en pesos y los cajones o botellas que faltan devolver.'],
+    [sectorNames.mayoristas, 'Si un cliente compra por volumen y paga en dos entregas, aplicá su lista de precios al pedido. Registrá cada cobro en la cuenta corriente y consultá el saldo antes del próximo despacho.'],
+    [sectorNames.kioscos, 'Buscá el precio en el mostrador, combiná medios de pago y compará el efectivo del turno con lo registrado en caja.'],
+    [sectorNames.ferreterias, 'Distinguí tornillos de medidas similares por código. Revisá el último costo antes de cotizar y consultá al proveedor para reponer.'],
     ['Vinotecas', 'Registrá cada etiqueta y cosecha con un código distinto. Consultá cuántas botellas quedan antes de confirmar una venta por caja.'],
     ['Tiendas de ropa', 'Si cargás cada talle y color con su propio código, podés revisar en qué sucursal queda la prenda que pide el cliente.'],
     ['Pet shops', 'Separá bolsas de alimento por marca y peso. Compará las unidades disponibles con las ventas para decidir qué presentaciones volver a pedir.'],

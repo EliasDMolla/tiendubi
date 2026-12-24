@@ -2,6 +2,7 @@ import { DOCUMENT, Component, OnDestroy, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { LucideIconDirective } from '../../core/icons/lucide-icon.directive';
+import { commerce } from './commerce.config';
 import { brand, ordenApp, productSolutions } from './brand.config';
 
 @Component({
@@ -11,6 +12,7 @@ import { brand, ordenApp, productSolutions } from './brand.config';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnDestroy {
+  readonly commerceLogin = commerce.login;
   readonly products = productSolutions;
 
   readonly whatsappUrl = brand.whatsapp + '?text=' + encodeURIComponent(
