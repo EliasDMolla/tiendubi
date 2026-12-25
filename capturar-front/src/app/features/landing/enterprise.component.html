@@ -1,0 +1,144 @@
+<a class="skip" [href]="sectionPath() + '#contenido'">Saltar al contenido</a>
+<header (keydown.escape)="menuOpen = false">
+  <a class="brand" href="/"><span aria-hidden="true">T</span>Tiendubi</a>
+  <button class="menu" aria-controls="sections" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">Menú</button>
+  <nav id="sections" [class.open]="menuOpen" aria-label="Empresas" (click)="closeMenu()">
+    <a [href]="sectionPath() + '#soluciones'">Soluciones</a>
+    <a [href]="sectionPath() + '#actividades'">Actividades</a>
+    <a [href]="sectionPath() + '#proceso'">Cómo trabajamos</a>
+    <a [href]="sectionPath() + '#preguntas'">Preguntas frecuentes</a>
+  </nav>
+  <a class="primary" [href]="sectionPath() + '#contacto'" (click)="closeMenu()">Pedir propuesta</a>
+</header>
+<main id="contenido">
+  <section class="hero">
+    <div>
+      <small>Tiendubi Empresas</small>
+      <h1>Software a medida para <em>tu empresa.</em></h1>
+      <p>Conectá ventas, producción y entregas en un sistema web diseñado para la forma en que trabaja tu equipo.</p>
+      <div class="actions">
+        <a class="primary" [href]="sectionPath() + '#contacto'">Solicitar una propuesta <i data-lucide="arrow-right"></i></a>
+        <a [href]="sectionPath() + '#soluciones'">Ver soluciones</a>
+      </div>
+      <p class="note">Consulta sin compromiso · Implementación por etapas</p>
+    </div>
+    <figure>
+      <div class="board">
+        <div class="bar"><i data-lucide="layout-dashboard"></i> Operaciones <span>Ejemplo interactivo</span></div>
+        <div class="order">
+          <small>Orden de trabajo · #1048</small>
+          <h2>Mesa de roble a medida</h2>
+          <div class="stages" role="group" aria-label="Elegí una etapa del pedido">
+            @for (item of stages; track item[0]; let index = $index) {
+              <button [attr.aria-pressed]="stage === index" (click)="stage = index">
+                <i [data-lucide]="item[1]"></i>{{ item[0] }}
+              </button>
+            }
+          </div>
+          <div class="task" aria-live="polite">
+            <span class="avatar">{{ stages[stage][2][0] }}</span>
+            <div><b>{{ stages[stage][2] }} · {{ stages[stage][4] }}</b>{{ stages[stage][3] }}</div>
+          </div>
+          <div class="next"><i data-lucide="arrow-right"></i> Después · {{ stages[stage][5] }}</div>
+        </div>
+      </div>
+      <figcaption>Elegí una etapa para ver cómo cambia la tarea de cada área.</figcaption>
+    </figure>
+  </section>
+  <section class="split" id="actividades">
+    <img src="/empresas.webp" width="1200" height="800" loading="lazy" alt="Dos personas revisan una orden de trabajo en un taller de muebles">
+    <div>
+      <small>Según tu actividad</small>
+      <h2>¿En qué quedó el pedido?</h2>
+      <p>Si para responder tenés que buscar en WhatsApp, abrir una planilla y llamar al depósito, podemos reunir esa información en un solo lugar.</p>
+      @for (activity of activities; track activity[0]; let first = $first) {
+        <details name="activity" [attr.open]="first ? '' : null">
+          <summary>{{ activity[0] }}</summary><p>{{ activity[1] }}</p>
+        </details>
+      }
+    </div>
+  </section>
+  <section id="soluciones">
+    <small>Soluciones a medida</small>
+    <h2>¿Qué necesita resolver tu equipo?</h2>
+    <p>Estas son posibilidades de desarrollo. Acordamos con vos qué funciones incluir y en qué etapa implementarlas.</p>
+    <div class="cards">
+      @for (item of solutions; track item[1]) {
+        <article><i [data-lucide]="item[0]"></i><h3>{{ item[1] }}</h3><p>{{ item[2] }}</p></article>
+      }
+    </div>
+  </section>
+  <section class="split integrations">
+    <div>
+      <small>Integraciones</small>
+      <h2>Seguí usando las herramientas que ya conocés.</h2>
+      <p>También evaluamos conexiones con tiendas online, operadores logísticos, sistemas internos y servicios de IA.</p>
+      <p class="fine">Cada conexión depende de las API disponibles, los permisos de tu cuenta y las condiciones y costos de cada plataforma.</p>
+    </div>
+    <div>
+      @for (channel of channels; track channel[0]) {
+        <div class="channel">
+          <img [class]="channel[0]" [src]="'/integraciones/' + channel[0] + '.svg'" alt="" width="48" height="48">
+          <div><h3>{{ channel[1] }}</h3><p>{{ channel[2] }}</p></div>
+        </div>
+      }
+    </div>
+  </section>
+  <section id="proceso">
+    <small>Cómo trabajamos</small>
+    <h2>Del primer encuentro a la puesta en marcha</h2>
+    <ol>
+      @for (step of steps; track step[0]) {
+        <li><small>0{{ $index + 1 }}</small><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p></li>
+      }
+    </ol>
+    <div class="cost">
+      <div><small>Presupuesto a medida</small><h3>Implementación inicial</h3><p>Incluye relevamiento, desarrollo, configuración, validación y puesta en funcionamiento.</p></div>
+      <div><h3>Servicio mensual</h3><p>Alojamiento, mantenimiento correctivo y soporte acordado. Las ampliaciones, integraciones y consumos externos pueden cotizarse aparte.</p></div>
+      <a class="primary" [href]="sectionPath() + '#contacto'">Pedir presupuesto</a>
+    </div>
+  </section>
+  <section id="contacto" class="split">
+    <div>
+      <small>Hablemos de tu empresa</small>
+      <h2>¿Qué tarea te gustaría simplificar?</h2>
+      <p>Contanos cómo trabajan hoy. Una persona de nuestro equipo va a contactarte para evaluar el proyecto. La consulta es sin compromiso y no crea una cuenta.</p>
+      <div class="actions"><a [href]="whatsapp" landingAction="contact" placement="proposal"><i data-lucide="message-circle"></i> Consultar por WhatsApp</a></div>
+    </div>
+    <form #proposal method="post" action="/api/enterprise-leads" (submit)="$event.preventDefault(); submit(proposal)">
+      <fieldset [disabled]="sending || sent">
+        <legend>Solicitar una propuesta</legend>
+        <div class="fields">
+          <label>Nombre y apellido *<input name="contactName" autocomplete="name" maxlength="120" required></label>
+          <label>Empresa *<input name="companyName" autocomplete="organization" maxlength="160" required></label>
+          <label>Correo electrónico *<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label>Teléfono o WhatsApp *<input name="phone" type="tel" autocomplete="tel" maxlength="60" required></label>
+          <label>Actividad *<input name="businessActivity" placeholder="Ej. Fabricación de muebles" maxlength="160" required></label>
+          <label>Usuarios (opcional)<select name="teamSize"><option value="">Seleccionar</option><option>1 a 5</option><option>6 a 15</option><option>16 a 50</option><option>Más de 50</option></select></label>
+        </div>
+        <label>¿Qué necesitás resolver? *<textarea name="need" rows="3" minlength="10" maxlength="3000" required placeholder="¿Cómo lo hacen hoy y qué les gustaría mejorar?"></textarea></label>
+        <fieldset class="tools-used">
+          <legend>Herramientas actuales (opcional)</legend>
+          @for (tool of tools; track tool) {
+            <label><input type="checkbox" name="currentTools" [value]="tool">{{ tool }}</label>
+          }
+        </fieldset>
+        <input hidden name="website" tabindex="-1" autocomplete="off" aria-label="Sitio web">
+        <button type="submit" class="primary">{{ sending ? 'Enviando…' : sent ? 'Consulta enviada' : 'Enviar consulta' }}</button>
+      </fieldset>
+      <div role="status" [class.error]="message && !sent">{{ message }}</div>
+      <div class="fine">* Campos obligatorios. Usamos tus datos para responder tu consulta a través de OrdenApp. El contenido del formulario no se envía a analítica.</div>
+    </form>
+  </section>
+  <section id="preguntas" class="split">
+    <div><small>Preguntas frecuentes</small><h2>Antes de empezar</h2><a href="/comercios">Explorar Tiendubi Comercio →</a></div>
+    <app-landing-faq [questions]="faq" />
+  </section>
+</main>
+<footer>
+  <a href="/">Tiendubi · Desarrollado por Techargy</a>
+  <a href="/comercios">Comercio</a><a href="/ventas-online">Ventas Online</a>
+  <a href="https://ordenapp.ar/finanzas">Finanzas</a><a href="https://ordenapp.ar/inmobiliaria">Inmobiliaria</a>
+  <a href="https://ordenapp.ar/politica-de-privacidad">Privacidad</a><a href="https://ordenapp.ar/terminos-y-condiciones">Términos</a>
+  <a [href]="sectionPath() + '#contenido'">Volver arriba ↑</a>
+</footer>

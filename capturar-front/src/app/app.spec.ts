@@ -25,7 +25,7 @@ describe('App', () => {
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('nav a'));
     expect(links.map(link => link.getAttribute('href'))).toEqual([
       '/comercios', 'https://ordenapp.ar/finanzas',
-      'https://ordenapp.ar/inmobiliaria', '/ventas-online', 'https://ordenapp.ar/empresas'
+      'https://ordenapp.ar/inmobiliaria', '/ventas-online', '/soluciones/empresas'
     ]);
     for (const link of links) {
       if (link.pathname === '/comercios') {
@@ -121,6 +121,24 @@ describe('App', () => {
       expect(new URL(demo.href).searchParams.get('text')).toContain(page.querySelector('[aria-current]')!.textContent!.toLowerCase());
     }
     expect(titles.size).toBe(4);
+  });
+
+  it('renders the custom development service and changes the example stage', async () => {
+    const harness = await RouterTestingHarness.create('/soluciones/empresas');
+    const page = harness.routeNativeElement!;
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/soluciones/empresas');
+    expect(page.querySelectorAll('h1').length).toBe(1);
+    expect(page.querySelectorAll('#preguntas details').length).toBe(8);
+    page.querySelectorAll<HTMLButtonElement>('.stages button')[2].click();
+    harness.detectChanges();
+    expect(page.querySelector('.task')?.textContent).toContain('Logística');
+    expect(page.querySelector('form')?.checkValidity()).toBeFalse();
+    const proposal = page.querySelector<HTMLAnchorElement>('header .primary')!;
+    page.addEventListener('click', event => {
+      expect(event.defaultPrevented).toBeFalse();
+      event.preventDefault();
+    }, { once: true });
+    proposal.click();
   });
 
   it('reserves the sales page during registration', async () => {

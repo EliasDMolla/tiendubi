@@ -45,6 +45,16 @@
   status = 200
 
 [[redirects]]
+  from = "/soluciones/empresas"
+  to = "/soluciones/empresas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/enterprise-leads"
+  to = "https://api.ordenapp.ar/api/enterprise-leads"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.csr.html"
   status = 200

@@ -97,13 +97,13 @@ export const productSolutions: readonly ProductSolution[] = [
     key: 'empresas',
     heading: 'Desarrollo de software para empresas',
     icon: 'code-2',
-    href: 'https://ordenapp.ar/empresas',
-    external: true,
-    provider: 'OrdenApp',
+    href: '/soluciones/empresas',
+    external: false,
+    provider: 'Tiendubi',
     detail:
       'Automatizá tareas repetitivas y conectá las herramientas de tu equipo con software a medida.',
     benefits: ['Software a medida', 'Automatizaciones', 'Integraciones'],
     audience: 'Empresas con procesos particulares o tareas repetitivas.',
-    cta: 'Ver desarrollo para empresas en OrdenApp'
+    cta: 'Conocé Tiendubi Empresas'
   }
 ] as const;

@@ -28,6 +28,16 @@
   status = 200
 
 [[redirects]]
+  from = "/soluciones/empresas"
+  to = "/soluciones/empresas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/enterprise-leads"
+  to = "https://api.ordenapp.ar/api/enterprise-leads"
+  status = 200
+
+[[redirects]]
   from = "/*"
   # Angular genera index.html con la landing prerenderizada e index.csr.html
   # como shell vacio. Las rutas SPA deben hidratar desde el shell para no

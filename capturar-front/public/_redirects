@@ -7,4 +7,6 @@ https://www.tiendubi.com/* https://tiendubi.com/:splat 301!
 /comercios/kioscos /comercios/kioscos/index.html 200
 /comercios/ferreterias /comercios/ferreterias/index.html 200
 / /index.html 200
+/soluciones/empresas /soluciones/empresas/index.html 200
+/api/enterprise-leads https://api.ordenapp.ar/api/enterprise-leads 200
 /* /index.csr.html 200

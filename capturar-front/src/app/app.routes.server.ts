@@ -6,6 +6,7 @@ export const serverRoutes: ServerRoute[] = [
     path: '',
     renderMode: RenderMode.Prerender
   },
+  { path: 'soluciones/empresas', renderMode: RenderMode.Prerender },
   { path: 'comercios', renderMode: RenderMode.Prerender },
   ...sectors.map<ServerRoute>(path => ({ path: 'comercios/' + path, renderMode: RenderMode.Prerender })),
   { path: 'ventas-online', renderMode: RenderMode.Prerender },

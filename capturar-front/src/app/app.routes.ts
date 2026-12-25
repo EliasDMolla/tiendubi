@@ -17,6 +17,11 @@ export const routes: Routes = [
 		loadComponent: () => import('./features/landing/home.component').then(m => m.HomeComponent)
 	},
 	{
+		path: 'soluciones/empresas',
+		pathMatch: 'full',
+		loadComponent: () => import('./features/landing/enterprise.component').then(m => m.EnterpriseComponent)
+	},
+	{
 		path: 'comercios',
 		pathMatch: 'full',
 		data: { preload: true },
