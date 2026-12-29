@@ -5,7 +5,9 @@ type Pair = readonly [string, string];
 interface SectorPage {
   title: string;
   description: string;
-  alt: string;
+  alt?: string;
+  heading?: string;
+  related: readonly Sector[];
   pitch: string;
   problem: string;
   features: readonly Pair[];
@@ -22,6 +24,7 @@ export const pages: Record<Sector, SectorPage> = {
   distribuidoras: {
     title: 'Software para distribuidoras de bebidas | Tiendubi',
     description: 'Tomá pedidos desde el celular, controlá cajones y botellas retornables por cliente y registrá las cobranzas de tu distribuidora de bebidas en Argentina.',
+    related: ['gestion-de-pedidos', 'listas-de-precios', 'cuentas-corrientes'],
     alt: 'Repartidor con un celular junto a cajones de bebidas retornables',
     pitch: 'Antes de salir al reparto, revisá qué pidió cada negocio, cuánto debe y qué envases tiene que devolver.',
     problem: '¿Te pagaron la bebida pero faltan cajones?',
@@ -38,7 +41,7 @@ export const pages: Record<Sector, SectorPage> = {
     ],
     screens: [stock, sales],
     faq: [
-      ['¿Puedo tomar pedidos fuera del depósito?', 'Sí. Abrí OrdenApp en el navegador del celular con acceso a internet y cargá el pedido para el cliente.'],
+      ['¿Puedo tomar pedidos fuera del depósito?', 'Sí. Abrí el sistema en el navegador del celular con acceso a internet y cargá el pedido para el cliente.'],
       ['¿Qué pasa si me devuelven las botellas otro día?', 'Registrá la devolución cuando recibas las botellas. El saldo de envases se lleva por cliente, independientemente del pago de la venta.'],
       ['¿Cómo organizo el despacho desde varias sucursales?', 'Revisá las existencias por sucursal antes de preparar el reparto. Si trabajás con varios depósitos, consultanos por la configuración para tu equipo.']
     ],
@@ -47,6 +50,7 @@ export const pages: Record<Sector, SectorPage> = {
   mayoristas: {
     title: 'Software de gestión mayorista y listas de precios | Tiendubi',
     description: 'Gestioná ventas por volumen, precios mayoristas y minoristas, cobros parciales y compras a proveedores. Consultá el saldo de cada cliente antes de despachar.',
+    related: ['listas-de-precios', 'gestion-de-pedidos'],
     alt: 'Responsable de un mayorista revisando cajas en el depósito',
     pitch: 'Vendé por volumen con la lista que corresponde a cada cliente. Seguí los pagos parciales y revisá cuánto margen te deja cada operación.',
     problem: '¿Qué precio ofrecer en el próximo pedido?',
@@ -72,6 +76,7 @@ export const pages: Record<Sector, SectorPage> = {
   kioscos: {
     title: 'Sistema de stock y ventas para kioscos y almacenes | Tiendubi',
     description: 'Cobrá con código de barras, combiná medios de pago y controlá la caja de tu kiosco o almacén. Revisá el stock y las ganancias estimadas del día.',
+    related: ['punto-de-venta', 'control-de-caja'],
     alt: 'Kiosquero atendiendo en un mostrador de golosinas',
     pitch: 'Encontrá el precio de cada producto sin frenar la fila. Al terminar el turno, revisá la caja y decidí qué reponer mañana.',
     problem: '¿La caja coincide con lo vendido en el turno?',
@@ -97,6 +102,7 @@ export const pages: Record<Sector, SectorPage> = {
   ferreterias: {
     title: 'Software para ferreterías | Stock, costos y ventas | Tiendubi',
     description: 'Organizá herramientas, tornillos y materiales por categoría y código. Controlá stock, costos de reposición y cuentas corrientes en tu ferretería.',
+    related: ['control-de-stock', 'punto-de-venta'],
     alt: 'Ferretera midiendo una pieza en el mostrador de herramientas',
     pitch: 'Distinguí piezas de medidas parecidas, consultá las existencias y revisá el costo antes de pasarle un precio al cliente.',
     problem: '¿Cómo encontrar la pieza exacta entre miles de artículos?',
@@ -118,5 +124,280 @@ export const pages: Record<Sector, SectorPage> = {
       ['¿Puedo consultar cuánto debe un contratista?', 'Sí. En su cuenta corriente podés revisar las ventas a crédito, los pagos registrados y el saldo pendiente.']
     ],
     demo: 'Veamos cómo buscar piezas por código y vender con una lista profesional.'
+  },
+  'bazares': {
+    heading: 'Sistema de gestión para bazares',
+    title: 'Sistema de gestión para bazares | Tiendubi',
+    description: 'Distinguí modelos, medidas y juegos de vajilla por código. Consultá cuántas piezas quedan en cada local antes de ofrecer un juego completo.',
+    pitch: 'Distinguí modelos, medidas y juegos de vajilla por código. Consultá cuántas piezas quedan en cada local antes de ofrecer un juego completo.',
+    problem: '¿Alcanzan las piezas para armar la mesa?',
+    features: [
+      ['Medidas', 'Incluí el diámetro en el nombre del plato. Dos platos blancos de 22 y 26 cm pueden verse iguales en la foto.'],
+      ['Presentaciones', 'Si recibís juegos cerrados y piezas sueltas, asignales códigos distintos y contá cada presentación por separado.'],
+      ['Mostrador', 'Buscá el código de la pieza que el cliente trae de muestra y revisá su precio antes de sumarla al carrito.']
+    ],
+    example: 'Una clienta quiere ocho platos del mismo modelo',
+    steps: [
+      ['Consulta', 'En el salón figuran diez platos blancos. Seis son de 22 cm y cuatro de 26 cm.'],
+      ['Otra sucursal', 'Buscá el código de 22 cm en el segundo local. Hay tres. Coordiná el traslado de dos antes de cerrar la venta.'],
+      ['Venta', 'Con las ocho piezas disponibles, registrá ocho unidades a $4.500. El total es $36.000.']
+    ],
+    screens: [stock, pos],
+    faq: [
+      ['¿Cómo registro una taza rota?', 'Revisá la existencia física y registrá la baja en stock antes de volver a ofrecer esa taza.'],
+      ['¿Puedo abrir un juego para vender por unidad?', 'Si manejás dos códigos, ajustá las cantidades de ambos al abrirlo. Vender una pieza suelta descuenta del código elegido.']
+    ],
+    demo: 'Probemos una búsqueda por modelo y medida',
+    related: ['control-de-stock', 'punto-de-venta']
+  },
+  'pet-shops': {
+    heading: 'Software de gestión para pet shops',
+    title: 'Software de gestión para pet shops | Tiendubi',
+    description: 'Separá el alimento por marca, fórmula y peso. Revisá qué bolsas se vendieron y cuáles quedan para atender pedidos de clientes habituales.',
+    pitch: 'Separá el alimento por marca, fórmula y peso. Revisá qué bolsas se vendieron y cuáles quedan para atender pedidos de clientes habituales.',
+    problem: 'La marca coincide, pero cambia la fórmula',
+    features: [
+      ['Catálogo', 'Nombrá cada bolsa con la etapa de vida, el tamaño del animal y los kilos. Usá un código por presentación.'],
+      ['Recompra', 'Consultá el historial de ventas para identificar la presentación antes de preparar otro pedido.'],
+      ['Reposición', 'Compará la salida de bolsas grandes y chicas con el stock actual antes de llamar al proveedor.']
+    ],
+    example: 'Un pedido de dos bolsas de 15 kg',
+    steps: [
+      ['Identificación', 'El cliente pide alimento para perro adulto. Confirmá que busca la fórmula para razas pequeñas.'],
+      ['Disponibilidad', 'Hay dos bolsas de 15 kg y cinco de 3 kg. Elegí el código de la bolsa grande al cargar el pedido.'],
+      ['Entrega', 'Al entregar, registrá la venta de dos bolsas a $42.000 cada una y el cobro de $84.000.']
+    ],
+    screens: [stock, sales],
+    faq: [
+      ['¿Cómo diferencio dos alimentos de igual peso?', 'Agregá la fórmula al nombre y usá códigos propios para cada variedad, incluso si tienen el mismo precio.'],
+      ['¿Y si vendo alimento fraccionado?', 'Podés llevar paquetes de peso fijo como artículos separados. Al fraccionar, ajustá también la cantidad de bolsas cerradas.']
+    ],
+    demo: 'Revisemos cómo organizar tus marcas de alimento',
+    related: ['control-de-stock', 'gestion-de-pedidos']
+  },
+  'tiendas-de-ropa': {
+    heading: 'Sistema de gestión para tiendas de ropa',
+    title: 'Sistema de gestión para tiendas de ropa | Tiendubi',
+    description: 'Consultá dónde queda un talle y registrá la venta del color correcto. Cada combinación se carga como producto con su propio código.',
+    pitch: 'Consultá dónde queda un talle y registrá la venta del color correcto. Cada combinación se carga como producto con su propio código.',
+    problem: 'Quedan cuatro camisas, ¿hay una azul en M?',
+    features: [
+      ['Modelo', 'Usá una raíz común para la prenda y agregá color y talle al código, por ejemplo LIN-AZ-M.'],
+      ['Sucursales', 'Revisá las cantidades del código exacto antes de mandar a la clienta a otro local.'],
+      ['Temporada', 'Consultá las ventas de las prendas que querés reponer y comparalas con las unidades que siguen en el perchero.']
+    ],
+    example: 'Una venta entre dos locales',
+    steps: [
+      ['Prueba', 'La clienta se prueba una camisa azul en S y pide un talle más. En el local solo queda M en blanco.'],
+      ['Consulta', 'Buscá LIN-AZ-M en la sucursal del centro y confirmá con el equipo que tiene una unidad.'],
+      ['Cobro', 'La clienta pasa por el centro. Allí registran la venta por $28.000 con el código del talle M azul.']
+    ],
+    screens: [stock, sales],
+    faq: [
+      ['¿Tengo que cargar cada talle?', 'Para consultar existencias por talle y color, creá un producto por combinación. Incluí ambos datos en el nombre.'],
+      ['¿Cómo distingo prendas iguales de temporadas distintas?', 'Agregá la temporada al código si querés llevar existencias separadas, por ejemplo LIN-AZ-M-26.']
+    ],
+    demo: 'Veamos cómo encontrar una prenda entre sucursales',
+    related: ['control-de-stock', 'punto-de-venta']
+  },
+  'dieteticas': {
+    heading: 'Software de gestión para dietéticas',
+    title: 'Software de gestión para dietéticas | Tiendubi',
+    description: 'Organizá paquetes de distinto peso y revisá el precio de cada presentación cuando cambia el costo de frutos secos, semillas o cereales.',
+    pitch: 'Organizá paquetes de distinto peso y revisá el precio de cada presentación cuando cambia el costo de frutos secos, semillas o cereales.',
+    problem: 'El proveedor cotiza por kilo y vos vendés por paquete',
+    features: [
+      ['Costo por porción', 'Calculá cuánto insumo lleva cada paquete y sumá el envase antes de cargar su costo.'],
+      ['Stock en góndola', 'Diferenciá paquetes de 250 g y 500 g por código para contar lo que ya está listo para vender.'],
+      ['Precios', 'Revisá el recargo de la lista y ajustá el precio de una presentación si el costo del envase pesa más en el paquete chico.']
+    ],
+    example: '¿Cuánto cuesta preparar un paquete de almendras?',
+    steps: [
+      ['Compra', 'El kilo cuesta $16.000. Si lo dividís en cuatro partes iguales, cada porción de 250 g lleva $4.000 de almendras.'],
+      ['Envase', 'Sumá $200 por bolsa. Cargá $4.200 como costo del paquete, sin contar otros gastos.'],
+      ['Precio', 'Con un recargo del 30 % sobre ese costo, el precio de referencia es $5.460.']
+    ],
+    screens: [prices, stock],
+    faq: [
+      ['¿El sistema calcula el fraccionamiento?', 'En este ejemplo hacés la división antes de cargar el costo. Registrá las unidades preparadas por presentación.'],
+      ['¿Puedo usar una balanza conectada?', 'Si dependés de una balanza, consultá por el modelo antes de contratar. El circuito descrito usa paquetes de peso fijo.']
+    ],
+    demo: 'Traé un costo por kilo y revisemos tus precios',
+    related: ['listas-de-precios', 'control-de-stock']
+  },
+  'vinotecas': {
+    heading: 'Sistema de gestión para vinotecas',
+    title: 'Sistema de gestión para vinotecas | Tiendubi',
+    description: 'Buscá vinos por etiqueta y cosecha, verificá las botellas disponibles y cotizá pedidos de restaurantes con una lista propia.',
+    pitch: 'Buscá vinos por etiqueta y cosecha, verificá las botellas disponibles y cotizá pedidos de restaurantes con una lista propia.',
+    problem: 'Una misma etiqueta puede tener varias cosechas',
+    features: [
+      ['Bodega y año', 'Incluí varietal y añada en el nombre. Usá códigos diferentes cuando necesites distinguir partidas de años distintos.'],
+      ['Venta por caja', 'Si llevás el stock por botella, cargá la cantidad de botellas de cada caja para mantener una sola unidad de conteo.'],
+      ['Gastronomía', 'Elegí la lista del restaurante al cotizar y revisá el importe por botella antes de confirmar el pedido.']
+    ],
+    example: 'Dos cajas de seis para un restaurante',
+    steps: [
+      ['Pedido', 'Te piden doce botellas de malbec 2023. Tenés diez de esa cosecha y ocho de 2024.'],
+      ['Acuerdo', 'El restaurante acepta seis de cada año. Agregá dos renglones al pedido con los códigos correspondientes.'],
+      ['Entrega', 'A $8.500 por botella, registrá la venta por $102.000. Quedan cuatro de 2023 y dos de 2024.']
+    ],
+    screens: [prices, stock],
+    faq: [
+      ['¿Cómo registro una caja mixta?', 'Cargá un renglón por etiqueta y cosecha con la cantidad de botellas incluida en la selección.'],
+      ['¿Puedo tener un precio para restaurantes?', 'Sí. Configurá una lista para gastronomía y revisá los precios de las etiquetas que ofrecés por volumen.']
+    ],
+    demo: 'Armemos un pedido con dos cosechas',
+    related: ['listas-de-precios', 'gestion-de-pedidos']
+  },
+  'punto-de-venta': {
+    heading: 'Sistema de punto de venta',
+    title: 'Sistema de punto de venta | Tiendubi',
+    description: 'Buscá productos por código, armá el carrito y registrá cómo te pagaron. Al confirmar la venta se actualizan las existencias.',
+    pitch: 'Buscá productos por código, armá el carrito y registrá cómo te pagaron. Al confirmar la venta se actualizan las existencias.',
+    problem: '¿Cómo cobrar cuando el cliente combina medios de pago?',
+    features: [
+      ['Productos', 'En una ferretería, verificá la medida de la mecha por código antes de cargar la cantidad.'],
+      ['Precio', 'Revisá la lista y el total del carrito con el cliente. Corregí las cantidades antes de confirmar.'],
+      ['Cobro', 'Distribuí el importe entre los medios usados. En caja vas a necesitar distinguir cuánto entró en billetes.']
+    ],
+    example: 'Un cobro dividido en el kiosco',
+    steps: [
+      ['Carrito', 'Cargá dos bebidas de $2.500 y un paquete de galletitas de $1.800.'],
+      ['Pago', 'El cliente entrega $4.000 en efectivo y transfiere $2.800. Verificá la acreditación en tu cuenta.'],
+      ['Control', 'Confirmá la venta por $6.800 y revisala en el historial. Al contar el efectivo del turno corresponden $4.000.']
+    ],
+    screens: [pos, sales],
+    faq: [
+      ['¿Funciona sin conexión?', 'Necesitás internet para operar desde el navegador del local.'],
+      ['¿El registro del pago confirma la transferencia?', 'Verificá el ingreso en tu banco o billetera antes de entregar la mercadería.']
+    ],
+    demo: 'Probá una venta con dos medios de pago',
+    related: ['control-de-caja', 'control-de-stock']
+  },
+  'control-de-stock': {
+    heading: 'Software de control de stock',
+    title: 'Software de control de stock | Tiendubi',
+    description: 'Consultá existencias por producto y sucursal, registrá entradas y revisá las ventas antes de reponer mercadería.',
+    pitch: 'Consultá existencias por producto y sucursal, registrá entradas y revisá las ventas antes de reponer mercadería.',
+    problem: '¿Falta mercadería o está en otro local?',
+    features: [
+      ['Identificación', 'En un bazar, buscá la medida exacta por código. En indumentaria, usá un código por talle y color.'],
+      ['Movimientos', 'Registrá el ingreso donde recibiste la mercadería. Cuando la trasladás entre sucursales, usá la transferencia de stock.'],
+      ['Verificación', 'Si el conteo difiere, revisá las ventas y movimientos de esa sucursal antes de ajustar cantidades.']
+    ],
+    example: 'Reposición de termos en el salón',
+    steps: [
+      ['Conteo', 'El local tiene tres termos de un litro y el depósito, registrado como otra sucursal, tiene nueve.'],
+      ['Traslado', 'Al mover cuatro al local, registrá la transferencia. Quedan siete en el salón y cinco en el depósito.'],
+      ['Salida', 'Vendé dos en el salón. Al consultar ese código deberías encontrar cinco unidades en cada ubicación.']
+    ],
+    screens: [stock, sales],
+    faq: [
+      ['¿Dónde registro una compra?', 'Registrá la entrada en la sucursal que recibe los productos. Revisá el costo cuando cambie la factura del proveedor.'],
+      ['¿El stock distingue colores por la foto?', 'La cantidad corresponde al producto cargado. Usá códigos distintos para consultar cada color por separado.']
+    ],
+    demo: 'Revisemos una transferencia entre sucursales',
+    related: ['punto-de-venta', 'gestion-de-pedidos']
+  },
+  'control-de-caja': {
+    heading: 'Sistema de control de caja para comercios',
+    title: 'Sistema de control de caja para comercios | Tiendubi',
+    description: 'Abrí el turno con el cambio disponible, registrá ingresos y retiros y compará el efectivo contado con los movimientos de caja.',
+    pitch: 'Abrí el turno con el cambio disponible, registrá ingresos y retiros y compará el efectivo contado con los movimientos de caja.',
+    problem: '¿Por qué la venta del día supera lo que hay en el cajón?',
+    features: [
+      ['Apertura', 'Al cambiar de turno en un kiosco, contá el fondo inicial y registralo antes del primer cobro.'],
+      ['Movimientos', 'Dejá asentado el retiro para gastos del local. Separá las transferencias de las ventas cobradas en efectivo.'],
+      ['Cierre', 'Contá los billetes y monedas. Si hay diferencia, consultá el historial y revisá los medios de pago.']
+    ],
+    example: 'Cierre de un turno con un retiro',
+    steps: [
+      ['Fondo inicial', 'Abrís con $20.000 de cambio.'],
+      ['Actividad', 'Cobrás $72.000 en efectivo y $35.000 por transferencia. Retirás $12.000 para pagar un flete.'],
+      ['Arqueo', 'Esperás contar $80.000. Si encontrás $78.000, revisá la diferencia de $2.000 antes de cerrar.']
+    ],
+    screens: [sales, reports],
+    faq: [
+      ['¿Dónde reviso un turno anterior?', 'Consultá el historial de caja y contrastalo con las ventas del período.'],
+      ['¿El cierre muestra la ganancia?', 'El arqueo sirve para controlar efectivo. Para estimar rentabilidad necesitás considerar costos y gastos.']
+    ],
+    demo: 'Hagamos un cierre con los movimientos de tu turno',
+    related: ['punto-de-venta', 'cuentas-corrientes']
+  },
+  'cuentas-corrientes': {
+    heading: 'Sistema de cuentas corrientes para comercios',
+    title: 'Sistema de cuentas corrientes para comercios | Tiendubi',
+    description: 'Consultá la deuda de cada cliente, registrá pagos parciales y revisá el detalle de ventas y cobranzas antes de volver a entregar.',
+    pitch: 'Consultá la deuda de cada cliente, registrá pagos parciales y revisá el detalle de ventas y cobranzas antes de volver a entregar.',
+    problem: '¿Qué ventas y pagos explican el saldo?',
+    features: [
+      ['Venta a crédito', 'Identificá al cliente de la distribuidora y registrá el importe que queda pendiente al entregar.'],
+      ['Cobranza', 'Cuando recibas un pago a cuenta, registralo en la cuenta del cliente y comprobá el saldo resultante.'],
+      ['Resumen', 'Consultá los movimientos con el comprador para distinguir compras recientes y pagos anteriores.']
+    ],
+    example: 'Un mayorista cobra en dos fechas',
+    steps: [
+      ['Entrega', 'Un almacén recibe mercadería por $150.000 a cuenta. Su saldo anterior era cero.'],
+      ['Primer pago', 'El viernes transfiere $90.000. Después de verificar el ingreso, registrá el pago. Quedan $60.000.'],
+      ['Cancelación', 'El lunes recibís $60.000 en efectivo. Registrá el cobro y comprobá que el saldo volvió a cero.']
+    ],
+    screens: [sales, reports],
+    faq: [
+      ['¿Tengo que volver a cargar la venta al cobrar?', 'Registrá el pago sobre la cuenta existente. Una segunda venta duplicaría la operación.'],
+      ['¿Cómo reviso un reclamo por saldo?', 'Buscá los movimientos de la cuenta y compará fechas e importes con los comprobantes del cliente.']
+    ],
+    demo: 'Sigamos una deuda desde la entrega hasta el último pago',
+    related: ['gestion-de-pedidos', 'control-de-caja']
+  },
+  'listas-de-precios': {
+    heading: 'Sistema de listas de precios mayoristas y minoristas',
+    title: 'Sistema de listas de precios mayoristas y minoristas | Tiendubi',
+    description: 'Definí recargos sobre el costo y ajustá productos puntuales para vender el mismo artículo al público y a revendedores.',
+    pitch: 'Definí recargos sobre el costo y ajustá productos puntuales para vender el mismo artículo al público y a revendedores.',
+    problem: '¿Cómo cotizar por canal sin duplicar el producto?',
+    features: [
+      ['Base de cálculo', 'En una vinoteca, revisá el costo por botella antes de calcular los precios de cada canal.'],
+      ['Reglas', 'Configurá una lista para mostrador y otra para reventa. Revisá los artículos que necesitan un precio particular.'],
+      ['Aplicación', 'Elegí la lista correspondiente al tomar el pedido y comprobá el precio unitario antes de cerrar la operación.']
+    ],
+    example: 'Dos precios para una botella que cuesta $6.000',
+    steps: [
+      ['Mostrador', 'Un recargo del 50 % suma $3.000 al costo. El precio al público queda en $9.000.'],
+      ['Reventa', 'Con un recargo del 25 %, la misma botella queda en $7.500 para el revendedor.'],
+      ['Cotización', 'Para doce botellas a precio de reventa, verificá que el pedido sume $90.000 sin otros cargos.']
+    ],
+    screens: [prices, pos],
+    faq: [
+      ['¿Un recargo del 25 % deja un margen del 25 %?', 'En el ejemplo ganás $1.500 sobre un precio de $7.500 antes de gastos. Eso representa el 20 % de la venta.'],
+      ['¿Quién puede cambiar los precios?', 'La gestión de listas requiere permisos. Revisá el acceso de cada usuario antes de delegar cambios.']
+    ],
+    demo: 'Comparemos dos listas con el costo de un producto',
+    related: ['gestion-de-pedidos', 'punto-de-venta']
+  },
+  'gestion-de-pedidos': {
+    heading: 'Sistema de gestión de pedidos',
+    title: 'Sistema de gestión de pedidos | Tiendubi',
+    description: 'Tomá pedidos desde el celular, revisá la lista del cliente y convertí cada pedido en venta al entregar la mercadería.',
+    pitch: 'Tomá pedidos desde el celular, revisá la lista del cliente y convertí cada pedido en venta al entregar la mercadería.',
+    problem: '¿Cómo separar lo encargado de lo que ya entregaste?',
+    features: [
+      ['Toma del pedido', 'Durante el recorrido de una distribuidora, seleccioná al cliente y cargá productos y cantidades con su lista.'],
+      ['Preparación', 'Consultá las existencias de la sucursal de despacho y contrastá el detalle con las cajas preparadas.'],
+      ['Entrega', 'Al concretar la entrega, registrá la venta y el cobro. Si queda deuda, revisala en la cuenta del cliente.']
+    ],
+    example: 'De la visita del preventista al cobro',
+    steps: [
+      ['Lunes', 'Un almacén encarga cinco cajas de agua a $9.000 cada una. Cargá el pedido por $45.000.'],
+      ['Martes', 'Verificá las cinco cajas antes de salir. En el local, confirmá la entrega y convertí el pedido en venta.'],
+      ['Cobranza', 'El almacenero paga $30.000. Registrá el cobro y verificá los $15.000 pendientes.']
+    ],
+    screens: [pos, sales],
+    faq: [
+      ['¿Puedo tomar el pedido fuera del local?', 'Sí, desde el navegador del celular con conexión a internet.'],
+      ['¿El cliente compra desde el catálogo QR?', 'El QR permite consultar precios. La carga del pedido la realiza el equipo comercial.']
+    ],
+    demo: 'Recorramos un pedido desde el celular hasta el despacho',
+    related: ['listas-de-precios', 'cuentas-corrientes']
   }
 };

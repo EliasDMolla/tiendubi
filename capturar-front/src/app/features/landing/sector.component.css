@@ -8,7 +8,7 @@ nav.crumbs {
 }
 .crumbs a { color: var(--blue); }
 .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: auto; }
-.hero img { width: 100%; border-radius: 16px; }
+.hero img { width: 100%; height: auto; border-radius: 16px; }
 h1 { max-width: 19ch; text-wrap: balance; overflow-wrap: anywhere; }
 .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
 .columns > * { border-top: 2px solid var(--border); padding-top: 20px; }
@@ -31,3 +31,6 @@ h1 { max-width: 19ch; text-wrap: balance; overflow-wrap: anywhere; }
   header .brand span { display: none; }
   header { gap: 8px; }
 }
+
+.case .related { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; }
+.related a { color: var(--blue); text-decoration: underline; }

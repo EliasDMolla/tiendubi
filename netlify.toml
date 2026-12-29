@@ -45,6 +45,61 @@
   status = 200
 
 [[redirects]]
+  from = "/comercios/bazares"
+  to = "/comercios/bazares/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/pet-shops"
+  to = "/comercios/pet-shops/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/tiendas-de-ropa"
+  to = "/comercios/tiendas-de-ropa/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/dieteticas"
+  to = "/comercios/dieteticas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/vinotecas"
+  to = "/comercios/vinotecas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/punto-de-venta"
+  to = "/comercios/punto-de-venta/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/control-de-stock"
+  to = "/comercios/control-de-stock/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/control-de-caja"
+  to = "/comercios/control-de-caja/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/cuentas-corrientes"
+  to = "/comercios/cuentas-corrientes/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/listas-de-precios"
+  to = "/comercios/listas-de-precios/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/comercios/gestion-de-pedidos"
+  to = "/comercios/gestion-de-pedidos/index.html"
+  status = 200
+
+[[redirects]]
   from = "/soluciones/empresas"
   to = "/soluciones/empresas/index.html"
   status = 200

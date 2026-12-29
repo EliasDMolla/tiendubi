@@ -1,3 +1,4 @@
+import { trackLandingView } from './landing-attribution';
 import { DestroyRef, DOCUMENT, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -11,6 +12,7 @@ export interface LandingSeo {
 
 // Call in a landing's injection context. Restore the shell when leaving via the router.
 export function useLandingSeo({ title, description, url, image, schema }: LandingSeo): void {
+  trackLandingView();
   const doc = inject(DOCUMENT);
   const meta = inject(Meta);
   const titles = inject(Title);

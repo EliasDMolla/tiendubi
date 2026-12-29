@@ -1,3 +1,4 @@
+import { trackLandingView } from './landing-attribution';
 import { DOCUMENT, Component, OnDestroy, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -7,6 +8,7 @@ import { brand, ordenApp, productSolutions } from './brand.config';
 
 @Component({
   selector: 'app-home',
+  host: { 'data-product': 'tiendubi' },
   imports: [LucideIconDirective, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
@@ -28,6 +30,7 @@ export class HomeComponent implements OnDestroy {
 
   constructor() {
     this.applySeo();
+    trackLandingView();
   }
 
   ngOnDestroy(): void {

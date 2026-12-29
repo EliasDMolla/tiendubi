@@ -81,18 +81,18 @@ describe('App', () => {
   it('opens Commerce locally with plans, gallery and trial', async () => {
     const harness = await RouterTestingHarness.create('/comercios');
     const page = harness.routeNativeElement!;
-    expect(page.querySelector('#precio')).toBeTruthy();
+    expect(page.querySelector('main > .hero + #precio')).toBeTruthy();
     expect(page.querySelectorAll('h1').length).toBe(1);
-    expect(page.querySelectorAll('#rubros h3').length).toBe(9);
+    expect(page.querySelectorAll('#rubros h3').length).toBe(10);
     expect(page.querySelectorAll('details').length).toBeGreaterThan(10);
     const schema = document.querySelector('script[type="application/ld+json"]');
-    expect(JSON.parse(schema!.textContent!).mainEntity.offers.price).toBe(9999);
+    expect(JSON.parse(schema!.textContent!).mainEntity.offers.price).toBe(14999);
     const events: unknown[] = [];
     page.addEventListener('tiendubi:landing-click', e => events.push((e as CustomEvent).detail));
     const demo = page.querySelector<HTMLAnchorElement>('.hero a[href^="https://wa.me/"]')!;
     demo.addEventListener('click', e => e.preventDefault());
     demo.click();
-    expect(events).toEqual([{ product: 'comercios', action: 'demo', placement: 'hero' }]);
+    expect(events).toEqual([jasmine.objectContaining({ product: 'comercios', action: 'demo', placement: 'hero', channel: 'whatsapp' })]);
     expect(page.querySelectorAll('#capturas button').length).toBe(6);
     expect(page.querySelector('a[href*="register?mode=commerce"]')).toBeTruthy();
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/comercios');
@@ -101,16 +101,25 @@ describe('App', () => {
     expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
   });
 
-  it('links the four Commerce pages and switches their SEO and calls to action', async () => {
+  it('links the Commerce pages and switches their SEO and calls to action', async () => {
     const harness = await RouterTestingHarness.create('/comercios');
-    const paths = Array.from(harness.routeNativeElement!.querySelectorAll('#rubros a.sector-link'), a => a.getAttribute('href')!);
-    expect(paths).toEqual(['distribuidoras', 'mayoristas', 'kioscos', 'ferreterias'].map(id => '/comercios/' + id));
+    const paths = Array.from(harness.routeNativeElement!.querySelectorAll('#rubros a.sector-link, #funcionalidades a.sector-link'), a => a.getAttribute('href')!);
+    expect(new Set(paths).size).toBe(15);
     const titles = new Set<string>();
     for (const path of paths) {
       await harness.navigateByUrl(path);
       const page = harness.routeNativeElement!;
       const url = 'https://tiendubi.com' + path;
       titles.add(document.title);
+      const events: unknown[] = [];
+      page.addEventListener('tiendubi:landing-click', e => events.push((e as CustomEvent).detail));
+      const trial = page.querySelector<HTMLAnchorElement>('.hero a[href*="register"]')!;
+      trial.addEventListener('click', e => e.preventDefault());
+      trial.click();
+      const dimension = page.hasAttribute('data-sector') ? 'sector' : 'feature';
+      expect(events).toEqual([jasmine.objectContaining({
+        action: 'trial', destination: 'ordenapp.ar', [dimension]: path.split('/').pop()
+      })]);
       expect(page.querySelectorAll('h1').length).toBe(1);
       expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(url);
       expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(url);
@@ -120,7 +129,7 @@ describe('App', () => {
       const demo = page.querySelector<HTMLAnchorElement>('.hero a[href^="https://wa.me/"]')!;
       expect(new URL(demo.href).searchParams.get('text')).toContain(page.querySelector('[aria-current]')!.textContent!.toLowerCase());
     }
-    expect(titles.size).toBe(4);
+    expect(titles.size).toBe(15);
   });
 
   it('renders the custom development service and changes the example stage', async () => {

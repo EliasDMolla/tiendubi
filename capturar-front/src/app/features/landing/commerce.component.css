@@ -227,3 +227,5 @@ video { width: min(960px, 86vw); }
 @media (max-width: 340px) {
   .brand span { display: none; }
 }
+
+.features .sector-link { margin: 12px 0 0; color: var(--mint); }

@@ -13,17 +13,17 @@
       <h1>{{ heading }}</h1>
       <p>{{ page.pitch }}</p>
       <strong>{{ price }}</strong>
-      <p>Plan Base · 7 días gratis sin tarjeta</p>
+      <p>Plan Base · 7 días gratis sin tarjeta ni cobro automático</p>
       <div class="actions">
         <a class="primary" [href]="links.trial" landingAction="trial" placement="hero">Probar 7 días gratis</a>
         <a [href]="demo" landingAction="demo" placement="hero">Pedir demo por WhatsApp</a>
       </div>
-      <p class="note">El sistema está disponible a través de OrdenApp. Para probarlo necesitás una cuenta de OrdenApp.</p>
+      <p class="note">Al ingresar o registrarte vas a OrdenApp, la plataforma de acceso a Tiendubi Comercio. Necesitás una cuenta independiente.</p>
     </div>
-    <img [src]="photo" width="1200" height="800" [alt]="page.alt" fetchpriority="high">
+    <img [src]="photo" [width]="size.width" [height]="size.height" [alt]="page.alt ?? page.screens[0][1] + ' en Tiendubi Comercio'" fetchpriority="high">
   </section>
   <section>
-    <small>Gestión para {{ name }}</small>
+    <small>{{ names[id] }}</small>
     <h2>{{ page.problem }}</h2>
     <div class="columns">
       @for (feature of page.features; track feature[0]) {
@@ -33,7 +33,7 @@
     <div class="gallery">
       @for (screen of page.screens; track screen[0]) {
         <button (click)="selected = screen; viewer.showModal()" aria-haspopup="dialog">
-          <img [src]="'/comercios-media/' + screen[0] + '.webp'" loading="lazy" [alt]="screen[1] + ' en OrdenApp'">
+          <img [src]="'/comercios-media/' + screen[0] + '.webp'" loading="lazy" [alt]="screen[1] + ' en Tiendubi Comercio'">
           <b>{{ screen[1] }} <span>Ampliar ↗</span></b>
           <span>{{ screen[2] }}</span>
         </button>
@@ -48,29 +48,42 @@
         <li><small>0{{ $index + 1 }}</small><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p></li>
       }
     </ol>
+    <nav class="related" aria-label="Funciones relacionadas">
+      <strong>Para completar esta operación</strong>
+      @for (key of page.related; track key) {
+        <a [href]="'/comercios/' + key">{{ names[key] }} →</a>
+      }
+    </nav>
+    @if (related.length) {
+      <nav class="related" aria-label="Ejemplos por rubro">
+        <strong>Ejemplos por rubro</strong>
+        @for (key of related; track key) {
+          <a [href]="'/comercios/' + key">{{ names[key] }}</a>
+        }
+      </nav>
+    }
   </section>
   <section>
     <small>Preguntas frecuentes</small>
-    <h2>Consultas de {{ name }}</h2>
+    <h2>Preguntas sobre {{ name }}</h2>
     <app-landing-faq [questions]="page.faq" />
   </section>
   <section id="contacto">
     <div>
-      <small>Demostración para {{ name }}</small>
+      <small>Demostración · {{ names[id] }}</small>
       <h2>{{ page.demo }}</h2>
-      <p>Probá OrdenApp durante 7 días sin tarjeta. Plan Base por {{ price }}. Para procesos particulares, consultá por Business a medida.</p>
+      <p>Probá Tiendubi Comercio durante 7 días sin tarjeta ni cobro automático. Plan Base por {{ price }} con soporte por WhatsApp.</p>
       <div class="actions">
         <a [href]="demo" landingAction="demo" placement="footer">Coordinar por WhatsApp</a>
-        <a class="primary" [href]="links.trial" landingAction="trial" placement="footer">Crear cuenta en OrdenApp</a>
+        <a class="primary" [href]="links.trial" landingAction="trial" placement="footer">Probar gratis</a>
       </div>
     </div>
   </section>
 </main>
 <footer>
   <a href="/comercios">← Tiendubi Comercio</a>
-  @for (key of related; track key) {
-    <a [href]="'/comercios/' + key">{{ names[key] }}</a>
-  }
+  <a href="/comercios#precio" landingAction="plans" placement="footer">Ver planes</a>
+  <a href="/soluciones/empresas">Tiendubi Empresas</a>
 </footer>
 <dialog #viewer [attr.aria-label]="selected[1]">
   <button (click)="viewer.close()">Cerrar ×</button>

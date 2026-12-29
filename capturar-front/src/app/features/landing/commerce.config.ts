@@ -13,7 +13,7 @@ export const commerce = {
   url: 'https://tiendubi.com/comercios',
   login: system + '/login?mode=commerce',
   trial: system + '/register?mode=commerce',
-  monthlyPrice: 9999,
+  monthlyPrice: 14999,
   contact(message: string): string {
     return whatsapp + '?text=' + encodeURIComponent('¡Hola! Vi Comercio en Tiendubi. ' + message);
   }
