@@ -1,3 +1,4 @@
+import { sales, home } from '../../seo-pages';
 import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
@@ -337,10 +338,9 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private applySeoTags(): void {
-    const canonicalUrl = 'https://tiendubi.com/ventas-online';
-    const title = 'Vendé por Instagram y WhatsApp con Mercado Pago | Tiendubi';
-    const description =
-      'Cobrá con Mercado Pago, recibí reservas y entregá productos digitales desde un link para Instagram y WhatsApp.';
+    const canonicalUrl = sales.url;
+    const title = sales.title;
+    const description = sales.description;
     const imageUrl = 'https://tiendubi.com/tiendubi-ventas-online-og.png';
 
     this.title.setTitle(title);
@@ -410,7 +410,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
           '@type': 'Organization',
           '@id': `https://tiendubi.com/#organization`,
           name: 'Tiendubi',
-          url: 'https://tiendubi.com/',
+          url: home.url,
           logo: {
             '@type': 'ImageObject',
             url: 'https://tiendubi.com/tiendubi-icon.svg'
@@ -420,7 +420,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
           '@type': 'WebSite',
           '@id': `https://tiendubi.com/#website`,
           name: 'Tiendubi',
-          url: 'https://tiendubi.com/',
+          url: home.url,
           inLanguage: 'es-AR',
           publisher: { '@id': `https://tiendubi.com/#organization` },
           description

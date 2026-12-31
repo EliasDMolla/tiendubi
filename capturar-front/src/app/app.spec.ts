@@ -1,3 +1,4 @@
+import { seoUrlProvider } from './seo-url-serializer';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -10,7 +11,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+      providers: [seoUrlProvider,provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 
@@ -24,11 +25,11 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create('/');
     const links = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLAnchorElement>('nav a'));
     expect(links.map(link => link.getAttribute('href'))).toEqual([
-      '/comercios', 'https://ordenapp.ar/finanzas',
-      'https://ordenapp.ar/inmobiliaria', '/ventas-online', '/soluciones/empresas'
+      '/comercios/', 'https://ordenapp.ar/finanzas',
+      'https://ordenapp.ar/inmobiliaria', '/ventas-online/', '/soluciones/empresas/'
     ]);
     for (const link of links) {
-      if (link.pathname === '/comercios') {
+      if (link.pathname === '/comercios/') {
         expect(link.textContent).toContain('Probá Comercio gratis por 7 días');
       } else {
         expect(link.textContent).toContain(link.host === location.host ? 'Tiendubi' : 'OrdenApp');
@@ -41,7 +42,7 @@ describe('App', () => {
     expect(TestBed.inject(Router).url).toBe('/ventas-online?ref=test#planes');
     expect(harness.routeNativeElement!.querySelector('#planes')).toBeTruthy();
     const canonical = () => document.querySelector('link[rel="canonical"]')?.getAttribute('href');
-    expect(canonical()).toBe('https://tiendubi.com/ventas-online');
+    expect(canonical()).toBe('https://tiendubi.com/ventas-online/');
     await harness.navigateByUrl('/');
     expect(canonical()).toBe('https://tiendubi.com/');
   });
@@ -55,7 +56,7 @@ describe('App', () => {
   }
 
   it('closes the Commerce menu without cancelling native section navigation', async () => {
-    const harness = await RouterTestingHarness.create('/comercios');
+    const harness = await RouterTestingHarness.create('/comercios/');
     const page = harness.routeNativeElement!;
     const nav = page.querySelector('nav')!;
     const menu = page.querySelector<HTMLButtonElement>('.menu')!;
@@ -63,7 +64,7 @@ describe('App', () => {
       menu.click();
       harness.detectChanges();
       expect(nav.classList.contains('open')).toBeTrue();
-      const link = nav.querySelector<HTMLAnchorElement>(`a[href="/comercios#${id}"]`)!;
+      const link = nav.querySelector<HTMLAnchorElement>(`a[href="/comercios/#${id}"]`)!;
       expect(page.querySelector(link.hash)).toBeTruthy();
       // Inspect the result of Angular's handlers before stopping the browser in Karma.
       const inspect = jasmine.createSpy().and.callFake((e: Event) => {
@@ -79,7 +80,7 @@ describe('App', () => {
   });
 
   it('opens Commerce locally with plans, gallery and trial', async () => {
-    const harness = await RouterTestingHarness.create('/comercios');
+    const harness = await RouterTestingHarness.create('/comercios/');
     const page = harness.routeNativeElement!;
     expect(page.querySelector('main > .hero + #precio')).toBeTruthy();
     expect(page.querySelectorAll('h1').length).toBe(1);
@@ -95,14 +96,14 @@ describe('App', () => {
     expect(events).toEqual([jasmine.objectContaining({ product: 'comercios', action: 'demo', placement: 'hero', channel: 'whatsapp' })]);
     expect(page.querySelectorAll('#capturas button').length).toBe(6);
     expect(page.querySelector('a[href*="register?mode=commerce"]')).toBeTruthy();
-    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/comercios');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/comercios/');
     await harness.navigateByUrl('/auth?view=register&publicSlug=comercios');
     expect(schema!.isConnected).toBeFalse();
     expect(harness.routeDebugElement!.componentInstance.publicSlugAvailable).toBeFalse();
   });
 
   it('links the Commerce pages and switches their SEO and calls to action', async () => {
-    const harness = await RouterTestingHarness.create('/comercios');
+    const harness = await RouterTestingHarness.create('/comercios/');
     const paths = Array.from(harness.routeNativeElement!.querySelectorAll('#rubros a.sector-link, #funcionalidades a.sector-link'), a => a.getAttribute('href')!);
     expect(new Set(paths).size).toBe(15);
     const titles = new Set<string>();
@@ -118,7 +119,7 @@ describe('App', () => {
       trial.click();
       const dimension = page.hasAttribute('data-sector') ? 'sector' : 'feature';
       expect(events).toEqual([jasmine.objectContaining({
-        action: 'trial', destination: 'ordenapp.ar', [dimension]: path.split('/').pop()
+        action: 'trial', destination: 'ordenapp.ar', [dimension]: path.split('/').filter(Boolean).pop()
       })]);
       expect(page.querySelectorAll('h1').length).toBe(1);
       expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(url);
@@ -133,9 +134,9 @@ describe('App', () => {
   });
 
   it('renders the custom development service and changes the example stage', async () => {
-    const harness = await RouterTestingHarness.create('/soluciones/empresas');
+    const harness = await RouterTestingHarness.create('/soluciones/empresas/');
     const page = harness.routeNativeElement!;
-    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/soluciones/empresas');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://tiendubi.com/soluciones/empresas/');
     expect(page.querySelectorAll('h1').length).toBe(1);
     expect(page.querySelectorAll('#preguntas details').length).toBe(8);
     page.querySelectorAll<HTMLButtonElement>('.stages button')[2].click();

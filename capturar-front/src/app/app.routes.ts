@@ -1,4 +1,4 @@
-import { sectors } from './features/landing/sector-paths';
+import { sectors, sectorPages, home, business, sales, shop } from './features/landing/seo-pages';
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 
@@ -6,7 +6,7 @@ const salesSections = ['inicio', 'contenido', 'crear-link', 'como-funciona', 'po
 
 export const routes: Routes = [
 	{
-		path: '',
+		path: home.route,
 		pathMatch: 'full',
 		canActivate: [(route) => {
 			const { fragment, queryParams } = route;
@@ -17,23 +17,23 @@ export const routes: Routes = [
 		loadComponent: () => import('./features/landing/home.component').then(m => m.HomeComponent)
 	},
 	{
-		path: 'soluciones/empresas',
+		path: business.route,
 		pathMatch: 'full',
 		loadComponent: () => import('./features/landing/enterprise.component').then(m => m.EnterpriseComponent)
 	},
 	{
-		path: 'comercios',
+		path: shop.route,
 		pathMatch: 'full',
 		data: { preload: true },
 		loadComponent: () => import('./features/landing/commerce.component').then((module) => module.CommerceComponent)
 	},
 	...sectors.map(sector => ({
-		path: 'comercios/' + sector,
+		path: sectorPages[sector].route,
 		data: { sector },
 		loadComponent: () => import('./features/landing/sector.component').then(m => m.SectorComponent)
 	})),
 	{
-		path: 'ventas-online',
+		path: sales.route,
 		pathMatch: 'full',
 		data: { preload: true },
 		loadComponent: () =>

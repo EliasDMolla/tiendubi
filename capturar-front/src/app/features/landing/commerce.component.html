@@ -2,11 +2,11 @@
   <a class="brand" href="/"><span>T</span> Tiendubi</a>
   <button class="menu" (keydown.escape)="menuOpen = false" aria-controls="navigation" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">Menú</button>
   <nav id="navigation" [class.open]="menuOpen" aria-label="Comercio" (click)="closeMenu()">
-    <a href="/comercios#funcionalidades">Funcionalidades</a>
-    <a href="/comercios#capturas">Sistema</a>
-    <a href="/comercios#rubros">Soluciones</a>
-    <a href="/comercios#precio" landingAction="plans" placement="header">Precio</a>
-    <a href="/comercios#contacto">Contacto</a>
+    <a href="/comercios/#funcionalidades">Funcionalidades</a>
+    <a href="/comercios/#capturas">Sistema</a>
+    <a href="/comercios/#rubros">Soluciones</a>
+    <a href="/comercios/#precio" landingAction="plans" placement="header">Precio</a>
+    <a href="/comercios/#contacto">Contacto</a>
     <a class="mobile-login" [href]="links.login" landingAction="login" placement="header" target="_blank" rel="noopener">Ingresar a OrdenApp ↗</a>
   </nav>
   <a class="login" [href]="links.login" landingAction="login" placement="header" target="_blank" rel="noopener">
@@ -69,7 +69,7 @@
         <h3>Business</h3>
         <strong>A medida</strong>
         <p>Para empresas y distribuidoras con procesos particulares. Contanos cómo trabaja tu equipo y evaluamos la configuración.</p>
-        <a class="sector-link" href="/soluciones/empresas" landingAction="plans" placement="business">Conocé Tiendubi Empresas →</a>
+        <a class="sector-link" href="/soluciones/empresas/" landingAction="plans" placement="business">Conocé Tiendubi Empresas →</a>
         <a landingAction="contact" placement="business" [href]="links.contact('Quiero consultar por la modalidad Business.')">Consultar por Business →</a>
       </article>
     </div>
@@ -97,7 +97,7 @@
           <small>0{{ i + 1 }} / {{ story.screen[1] }}</small>
           <h2>{{ story.title }}</h2>
           <p>{{ story.screen[2] }}</p>
-          <a href="/comercios#funcionalidades">Ver todas las funciones →</a>
+          <a href="/comercios/#funcionalidades">Ver todas las funciones →</a>
         </div>
         <button (click)="selected = story.screen; viewer.showModal()">
           <img loading="lazy" [src]="'/comercios-media/' + story.screen[0] + '.webp'" [alt]="story.screen[1]">
@@ -119,7 +119,7 @@
           <h3>{{ sector[0] }}</h3>
           <p>{{ sector[1] }}</p>
           @if (sectorPath.get(sector[0]); as path) {
-            <a class="sector-link" [href]="'/comercios/' + path">Ver solución para {{ sector[0].toLowerCase() }} →</a>
+            <a class="sector-link" [href]="'/comercios/' + path + '/'">Ver solución para {{ sector[0].toLowerCase() }} →</a>
           }
           @if (first) {
             <a [href]="links.contact('Quiero una demo para mi distribuidora de bebidas.')" landingAction="demo" placement="distribution">Ver el circuito de pedidos en una demo →</a>
@@ -139,7 +139,7 @@
           <h3>{{ feature[1] }}</h3>
           <p>{{ feature[2] }}</p>
           @for (key of feature[3]; track key) {
-            <a class="sector-link" [href]="'/comercios/' + key">{{ featureNames[key] }} →</a>
+            <a class="sector-link" [href]="'/comercios/' + key + '/'">{{ featureNames[key] }} →</a>
           }
         </div>
       }
@@ -197,9 +197,9 @@
 </main>
 <footer>
   <a href="/">Tiendubi · Todas las soluciones</a>
-  <a href="/ventas-online">Ventas online y reservas</a>
+  <a href="/ventas-online/">Ventas online y reservas</a>
   <span>© 2026 Tiendubi · Desarrollado por Techargy</span>
-  <a href="/comercios#inicio">Volver arriba ↑</a>
+  <a href="/comercios/#inicio">Volver arriba ↑</a>
 </footer>
 
 <dialog #viewer aria-label="Captura del sistema">

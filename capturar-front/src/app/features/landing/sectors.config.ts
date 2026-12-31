@@ -1,10 +1,8 @@
-import { Sector } from './sector-paths';
+import { Sector } from './seo-pages';
 import { commerce } from './commerce.config';
 
 type Pair = readonly [string, string];
 interface SectorPage {
-  title: string;
-  description: string;
   alt?: string;
   heading?: string;
   related: readonly Sector[];
@@ -22,8 +20,6 @@ const [pos, sales, stock, prices, reports] = commerce.screens;
 
 export const pages: Record<Sector, SectorPage> = {
   distribuidoras: {
-    title: 'Software para distribuidoras de bebidas | Tiendubi',
-    description: 'Tomá pedidos desde el celular, controlá cajones y botellas retornables por cliente y registrá las cobranzas de tu distribuidora de bebidas en Argentina.',
     related: ['gestion-de-pedidos', 'listas-de-precios', 'cuentas-corrientes'],
     alt: 'Repartidor con un celular junto a cajones de bebidas retornables',
     pitch: 'Antes de salir al reparto, revisá qué pidió cada negocio, cuánto debe y qué envases tiene que devolver.',
@@ -48,8 +44,6 @@ export const pages: Record<Sector, SectorPage> = {
     demo: 'Veamos cómo cargar un pedido y registrar la devolución de envases.'
   },
   mayoristas: {
-    title: 'Software de gestión mayorista y listas de precios | Tiendubi',
-    description: 'Gestioná ventas por volumen, precios mayoristas y minoristas, cobros parciales y compras a proveedores. Consultá el saldo de cada cliente antes de despachar.',
     related: ['listas-de-precios', 'gestion-de-pedidos'],
     alt: 'Responsable de un mayorista revisando cajas en el depósito',
     pitch: 'Vendé por volumen con la lista que corresponde a cada cliente. Seguí los pagos parciales y revisá cuánto margen te deja cada operación.',
@@ -74,8 +68,6 @@ export const pages: Record<Sector, SectorPage> = {
     demo: 'Probemos una venta mayorista con tu lista de precios y dos cobranzas.'
   },
   kioscos: {
-    title: 'Sistema de stock y ventas para kioscos y almacenes | Tiendubi',
-    description: 'Cobrá con código de barras, combiná medios de pago y controlá la caja de tu kiosco o almacén. Revisá el stock y las ganancias estimadas del día.',
     related: ['punto-de-venta', 'control-de-caja'],
     alt: 'Kiosquero atendiendo en un mostrador de golosinas',
     pitch: 'Encontrá el precio de cada producto sin frenar la fila. Al terminar el turno, revisá la caja y decidí qué reponer mañana.',
@@ -100,8 +92,6 @@ export const pages: Record<Sector, SectorPage> = {
     demo: 'Hagamos una venta con pago combinado y revisemos el cierre de turno.'
   },
   ferreterias: {
-    title: 'Software para ferreterías | Stock, costos y ventas | Tiendubi',
-    description: 'Organizá herramientas, tornillos y materiales por categoría y código. Controlá stock, costos de reposición y cuentas corrientes en tu ferretería.',
     related: ['control-de-stock', 'punto-de-venta'],
     alt: 'Ferretera midiendo una pieza en el mostrador de herramientas',
     pitch: 'Distinguí piezas de medidas parecidas, consultá las existencias y revisá el costo antes de pasarle un precio al cliente.',
@@ -127,8 +117,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'bazares': {
     heading: 'Sistema de gestión para bazares',
-    title: 'Sistema de gestión para bazares | Tiendubi',
-    description: 'Distinguí modelos, medidas y juegos de vajilla por código. Consultá cuántas piezas quedan en cada local antes de ofrecer un juego completo.',
     pitch: 'Distinguí modelos, medidas y juegos de vajilla por código. Consultá cuántas piezas quedan en cada local antes de ofrecer un juego completo.',
     problem: '¿Alcanzan las piezas para armar la mesa?',
     features: [
@@ -152,8 +140,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'pet-shops': {
     heading: 'Software de gestión para pet shops',
-    title: 'Software de gestión para pet shops | Tiendubi',
-    description: 'Separá el alimento por marca, fórmula y peso. Revisá qué bolsas se vendieron y cuáles quedan para atender pedidos de clientes habituales.',
     pitch: 'Separá el alimento por marca, fórmula y peso. Revisá qué bolsas se vendieron y cuáles quedan para atender pedidos de clientes habituales.',
     problem: 'La marca coincide, pero cambia la fórmula',
     features: [
@@ -177,8 +163,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'tiendas-de-ropa': {
     heading: 'Sistema de gestión para tiendas de ropa',
-    title: 'Sistema de gestión para tiendas de ropa | Tiendubi',
-    description: 'Consultá dónde queda un talle y registrá la venta del color correcto. Cada combinación se carga como producto con su propio código.',
     pitch: 'Consultá dónde queda un talle y registrá la venta del color correcto. Cada combinación se carga como producto con su propio código.',
     problem: 'Quedan cuatro camisas, ¿hay una azul en M?',
     features: [
@@ -202,8 +186,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'dieteticas': {
     heading: 'Software de gestión para dietéticas',
-    title: 'Software de gestión para dietéticas | Tiendubi',
-    description: 'Organizá paquetes de distinto peso y revisá el precio de cada presentación cuando cambia el costo de frutos secos, semillas o cereales.',
     pitch: 'Organizá paquetes de distinto peso y revisá el precio de cada presentación cuando cambia el costo de frutos secos, semillas o cereales.',
     problem: 'El proveedor cotiza por kilo y vos vendés por paquete',
     features: [
@@ -227,8 +209,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'vinotecas': {
     heading: 'Sistema de gestión para vinotecas',
-    title: 'Sistema de gestión para vinotecas | Tiendubi',
-    description: 'Buscá vinos por etiqueta y cosecha, verificá las botellas disponibles y cotizá pedidos de restaurantes con una lista propia.',
     pitch: 'Buscá vinos por etiqueta y cosecha, verificá las botellas disponibles y cotizá pedidos de restaurantes con una lista propia.',
     problem: 'Una misma etiqueta puede tener varias cosechas',
     features: [
@@ -252,8 +232,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'punto-de-venta': {
     heading: 'Sistema de punto de venta',
-    title: 'Sistema de punto de venta | Tiendubi',
-    description: 'Buscá productos por código, armá el carrito y registrá cómo te pagaron. Al confirmar la venta se actualizan las existencias.',
     pitch: 'Buscá productos por código, armá el carrito y registrá cómo te pagaron. Al confirmar la venta se actualizan las existencias.',
     problem: '¿Cómo cobrar cuando el cliente combina medios de pago?',
     features: [
@@ -277,8 +255,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'control-de-stock': {
     heading: 'Software de control de stock',
-    title: 'Software de control de stock | Tiendubi',
-    description: 'Consultá existencias por producto y sucursal, registrá entradas y revisá las ventas antes de reponer mercadería.',
     pitch: 'Consultá existencias por producto y sucursal, registrá entradas y revisá las ventas antes de reponer mercadería.',
     problem: '¿Falta mercadería o está en otro local?',
     features: [
@@ -302,8 +278,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'control-de-caja': {
     heading: 'Sistema de control de caja para comercios',
-    title: 'Sistema de control de caja para comercios | Tiendubi',
-    description: 'Abrí el turno con el cambio disponible, registrá ingresos y retiros y compará el efectivo contado con los movimientos de caja.',
     pitch: 'Abrí el turno con el cambio disponible, registrá ingresos y retiros y compará el efectivo contado con los movimientos de caja.',
     problem: '¿Por qué la venta del día supera lo que hay en el cajón?',
     features: [
@@ -327,8 +301,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'cuentas-corrientes': {
     heading: 'Sistema de cuentas corrientes para comercios',
-    title: 'Sistema de cuentas corrientes para comercios | Tiendubi',
-    description: 'Consultá la deuda de cada cliente, registrá pagos parciales y revisá el detalle de ventas y cobranzas antes de volver a entregar.',
     pitch: 'Consultá la deuda de cada cliente, registrá pagos parciales y revisá el detalle de ventas y cobranzas antes de volver a entregar.',
     problem: '¿Qué ventas y pagos explican el saldo?',
     features: [
@@ -352,8 +324,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'listas-de-precios': {
     heading: 'Sistema de listas de precios mayoristas y minoristas',
-    title: 'Sistema de listas de precios mayoristas y minoristas | Tiendubi',
-    description: 'Definí recargos sobre el costo y ajustá productos puntuales para vender el mismo artículo al público y a revendedores.',
     pitch: 'Definí recargos sobre el costo y ajustá productos puntuales para vender el mismo artículo al público y a revendedores.',
     problem: '¿Cómo cotizar por canal sin duplicar el producto?',
     features: [
@@ -377,8 +347,6 @@ export const pages: Record<Sector, SectorPage> = {
   },
   'gestion-de-pedidos': {
     heading: 'Sistema de gestión de pedidos',
-    title: 'Sistema de gestión de pedidos | Tiendubi',
-    description: 'Tomá pedidos desde el celular, revisá la lista del cliente y convertí cada pedido en venta al entregar la mercadería.',
     pitch: 'Tomá pedidos desde el celular, revisá la lista del cliente y convertí cada pedido en venta al entregar la mercadería.',
     problem: '¿Cómo separar lo encargado de lo que ya entregaste?',
     features: [

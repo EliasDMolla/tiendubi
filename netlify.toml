@@ -1,115 +1,13 @@
 [build]
   base = "capturar-front"
-  command = "npm run build"
+  command = "npm run build:verified"
   publish = "dist/capturar-front/browser"
 
+[build.environment]
+  NODE_VERSION = "24"
+
 [context.deploy-preview]
-  command = "npm run build && node scripts/noindex-preview.mjs"
+  command = "npm run build:verified && node scripts/noindex-preview.mjs"
 
 [context.branch-deploy]
-  command = "npm run build && node scripts/noindex-preview.mjs"
-
-[[redirects]]
-  from = "/"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/ventas-online"
-  to = "/ventas-online/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios"
-  to = "/comercios/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/distribuidoras"
-  to = "/comercios/distribuidoras/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/mayoristas"
-  to = "/comercios/mayoristas/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/kioscos"
-  to = "/comercios/kioscos/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/ferreterias"
-  to = "/comercios/ferreterias/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/bazares"
-  to = "/comercios/bazares/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/pet-shops"
-  to = "/comercios/pet-shops/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/tiendas-de-ropa"
-  to = "/comercios/tiendas-de-ropa/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/dieteticas"
-  to = "/comercios/dieteticas/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/vinotecas"
-  to = "/comercios/vinotecas/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/punto-de-venta"
-  to = "/comercios/punto-de-venta/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/control-de-stock"
-  to = "/comercios/control-de-stock/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/control-de-caja"
-  to = "/comercios/control-de-caja/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/cuentas-corrientes"
-  to = "/comercios/cuentas-corrientes/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/listas-de-precios"
-  to = "/comercios/listas-de-precios/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/comercios/gestion-de-pedidos"
-  to = "/comercios/gestion-de-pedidos/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/soluciones/empresas"
-  to = "/soluciones/empresas/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/api/enterprise-leads"
-  to = "https://api.ordenapp.ar/api/enterprise-leads"
-  status = 200
-
-[[redirects]]
-  from = "/*"
-  to = "/index.csr.html"
-  status = 200
+  command = "npm run build:verified && node scripts/noindex-preview.mjs"

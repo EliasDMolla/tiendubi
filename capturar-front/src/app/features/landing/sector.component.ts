@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { commerce } from './commerce.config';
-import { pageNames, featureNames, sectors, Sector } from './sector-paths';
+import { sectorPages, pageNames, featureNames, sectors, Sector } from './seo-pages';
 import { pages } from './sectors.config';
 import { LandingActionDirective } from './landing-action.directive';
 import { LandingFaqComponent } from './landing-faq.component';
@@ -32,8 +32,7 @@ export class SectorComponent {
   selected = this.page.screens[0];
 
   constructor() {
-    const url = commerce.url + '/' + this.id;
-    const { title, description } = this.page;
+    const { url, title, description } = sectorPages[this.id];
     const image = { url: new URL(this.photo, url).href, alt: this.page.alt ?? this.selected[1] + ' en Tiendubi Comercio', ...this.size, type: 'image/webp' };
     useLandingSeo({
       title, description, url, image,

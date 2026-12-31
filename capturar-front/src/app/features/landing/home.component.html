@@ -39,7 +39,7 @@
             </div>
           </a>
         } @else {
-          <a class="solution" [class.featured]="product.key === 'comercios'" [routerLink]="product.href">
+          <a class="solution" [class.featured]="product.key === 'comercios'" [href]="product.href">
             <i class="icon" [data-lucide]="product.icon"></i>
             <div class="body">
               <h2>{{ product.heading }}</h2>
@@ -74,10 +74,10 @@
   <footer>
     <div class="links">
       <strong>Soluciones</strong>
-      <a routerLink="/comercios">Sistema de gestión para comercios</a>
-      <a routerLink="/soluciones/empresas">Software a medida para empresas</a>
-      <a routerLink="/ventas-online">Plataforma de ventas online</a>
-      <a routerLink="/ventas-online" fragment="planes">Planes de Ventas online</a>
+      <a href="/comercios/">Sistema de gestión para comercios</a>
+      <a href="/soluciones/empresas/">Software a medida para empresas</a>
+      <a href="/ventas-online/">Plataforma de ventas online</a>
+      <a href="/ventas-online/#planes">Planes de Ventas online</a>
       <a routerLink="/auth" [queryParams]="{ view: 'register' }">Crear cuenta en Tiendubi</a>
       <a routerLink="/" fragment="contacto-tiendubi">Contacto</a>
       <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp +54 9 351 773-4881</a>

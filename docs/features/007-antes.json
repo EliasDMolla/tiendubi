@@ -1,0 +1,730 @@
+{
+  "date": "2026-12-30T23:36:22.045Z",
+  "rows": [
+    {
+      "url": "https://tiendubi.com/",
+      "chain": [
+        [
+          "https://tiendubi.com/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Tiendubi | Sistemas de gestión y ventas online para negocios</title>",
+      "h1": "<h1 _ngcontent-ng-c3792040949>Sistemas de gestión y <span _ngcontent-ng-c3792040949>soluciones digitales</span> para tu negocio.</h1>",
+      "textLength": 2596
+    },
+    {
+      "url": "https://tiendubi.com/ventas-online/",
+      "chain": [
+        [
+          "https://tiendubi.com/ventas-online/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/ventas-online\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Vendé por Instagram y WhatsApp con Mercado Pago | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1711874128 class=\"mt-6 max-w-[13ch] font-display text-5xl font-semibold leading-[1.04] text-balance sm:text-6xl\"> Vendé por Instagram y WhatsApp desde un solo link. </h1>",
+      "textLength": 5364
+    },
+    {
+      "url": "https://tiendubi.com/comercios/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de Gestión para Comercios | Stock, Ventas y Caja | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c4063931048>Sistema de gestión para comercios en Argentina</h1>",
+      "textLength": 8430
+    },
+    {
+      "url": "https://tiendubi.com/comercios/distribuidoras/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/distribuidoras/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/distribuidoras\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software para distribuidoras de bebidas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para distribuidoras de bebidas</h1>",
+      "textLength": 2844
+    },
+    {
+      "url": "https://tiendubi.com/ventas-online",
+      "chain": [
+        [
+          "https://tiendubi.com/ventas-online",
+          301
+        ],
+        [
+          "https://tiendubi.com/ventas-online/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/ventas-online\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Vendé por Instagram y WhatsApp con Mercado Pago | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1711874128 class=\"mt-6 max-w-[13ch] font-display text-5xl font-semibold leading-[1.04] text-balance sm:text-6xl\"> Vendé por Instagram y WhatsApp desde un solo link. </h1>",
+      "textLength": 5364
+    },
+    {
+      "url": "https://tiendubi.com/comercios",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de Gestión para Comercios | Stock, Ventas y Caja | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c4063931048>Sistema de gestión para comercios en Argentina</h1>",
+      "textLength": 8430
+    },
+    {
+      "url": "https://tiendubi.com/comercios/distribuidoras",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/distribuidoras",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/distribuidoras/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/distribuidoras\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software para distribuidoras de bebidas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para distribuidoras de bebidas</h1>",
+      "textLength": 2844
+    },
+    {
+      "url": "https://tiendubi.com/comercios/mayoristas/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/mayoristas/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/mayoristas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión mayorista y listas de precios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para mayoristas</h1>",
+      "textLength": 2724
+    },
+    {
+      "url": "https://tiendubi.com/comercios/mayoristas",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/mayoristas",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/mayoristas/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/mayoristas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión mayorista y listas de precios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para mayoristas</h1>",
+      "textLength": 2724
+    },
+    {
+      "url": "https://tiendubi.com/comercios/kioscos/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/kioscos/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/kioscos\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de stock y ventas para kioscos y almacenes | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para kioscos y almacenes</h1>",
+      "textLength": 2766
+    },
+    {
+      "url": "https://tiendubi.com/comercios/kioscos",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/kioscos",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/kioscos/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/kioscos\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de stock y ventas para kioscos y almacenes | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para kioscos y almacenes</h1>",
+      "textLength": 2766
+    },
+    {
+      "url": "https://tiendubi.com/comercios/ferreterias/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/ferreterias/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/ferreterias\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software para ferreterías | Stock, costos y ventas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para ferreterías</h1>",
+      "textLength": 2840
+    },
+    {
+      "url": "https://tiendubi.com/comercios/ferreterias",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/ferreterias",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/ferreterias/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/ferreterias\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software para ferreterías | Stock, costos y ventas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para ferreterías</h1>",
+      "textLength": 2840
+    },
+    {
+      "url": "https://tiendubi.com/comercios/bazares/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/bazares/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/bazares\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para bazares | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para bazares</h1>",
+      "textLength": 2256
+    },
+    {
+      "url": "https://tiendubi.com/comercios/bazares",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/bazares",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/bazares/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/bazares\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para bazares | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para bazares</h1>",
+      "textLength": 2256
+    },
+    {
+      "url": "https://tiendubi.com/comercios/tiendas-de-ropa/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/tiendas-de-ropa/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/tiendas-de-ropa\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para tiendas de ropa | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para tiendas de ropa</h1>",
+      "textLength": 2250
+    },
+    {
+      "url": "https://tiendubi.com/comercios/pet-shops/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/pet-shops/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/pet-shops\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión para pet shops | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de gestión para pet shops</h1>",
+      "textLength": 2265
+    },
+    {
+      "url": "https://tiendubi.com/comercios/tiendas-de-ropa",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/tiendas-de-ropa",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/tiendas-de-ropa/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/tiendas-de-ropa\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para tiendas de ropa | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para tiendas de ropa</h1>",
+      "textLength": 2250
+    },
+    {
+      "url": "https://tiendubi.com/comercios/pet-shops",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/pet-shops",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/pet-shops/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/pet-shops\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión para pet shops | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de gestión para pet shops</h1>",
+      "textLength": 2265
+    },
+    {
+      "url": "https://tiendubi.com/comercios/dieteticas/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/dieteticas/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/dieteticas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión para dietéticas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de gestión para dietéticas</h1>",
+      "textLength": 2288
+    },
+    {
+      "url": "https://tiendubi.com/comercios/dieteticas",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/dieteticas",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/dieteticas/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/dieteticas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de gestión para dietéticas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de gestión para dietéticas</h1>",
+      "textLength": 2288
+    },
+    {
+      "url": "https://tiendubi.com/comercios/vinotecas/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/vinotecas/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/vinotecas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para vinotecas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para vinotecas</h1>",
+      "textLength": 2248
+    },
+    {
+      "url": "https://tiendubi.com/comercios/vinotecas",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/vinotecas",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/vinotecas/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/vinotecas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión para vinotecas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión para vinotecas</h1>",
+      "textLength": 2248
+    },
+    {
+      "url": "https://tiendubi.com/comercios/punto-de-venta",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/punto-de-venta",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/punto-de-venta/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/punto-de-venta\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de punto de venta | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de punto de venta</h1>",
+      "textLength": 2195
+    },
+    {
+      "url": "https://tiendubi.com/comercios/punto-de-venta/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/punto-de-venta/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/punto-de-venta\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de punto de venta | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de punto de venta</h1>",
+      "textLength": 2195
+    },
+    {
+      "url": "https://tiendubi.com/comercios/control-de-stock",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/control-de-stock",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/control-de-stock/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/control-de-stock\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de control de stock | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de control de stock</h1>",
+      "textLength": 2341
+    },
+    {
+      "url": "https://tiendubi.com/comercios/control-de-caja",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/control-de-caja",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/control-de-caja/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/control-de-caja\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de control de caja para comercios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de control de caja para comercios</h1>",
+      "textLength": 2196
+    },
+    {
+      "url": "https://tiendubi.com/comercios/control-de-stock/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/control-de-stock/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/control-de-stock\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software de control de stock | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Software de control de stock</h1>",
+      "textLength": 2341
+    },
+    {
+      "url": "https://tiendubi.com/comercios/control-de-caja/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/control-de-caja/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/control-de-caja\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de control de caja para comercios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de control de caja para comercios</h1>",
+      "textLength": 2196
+    },
+    {
+      "url": "https://tiendubi.com/comercios/listas-de-precios/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/listas-de-precios/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/listas-de-precios\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de listas de precios mayoristas y minoristas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de listas de precios mayoristas y minoristas</h1>",
+      "textLength": 2372
+    },
+    {
+      "url": "https://tiendubi.com/comercios/listas-de-precios",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/listas-de-precios",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/listas-de-precios/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/listas-de-precios\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de listas de precios mayoristas y minoristas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de listas de precios mayoristas y minoristas</h1>",
+      "textLength": 2372
+    },
+    {
+      "url": "https://tiendubi.com/comercios/cuentas-corrientes/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/cuentas-corrientes/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/cuentas-corrientes\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de cuentas corrientes para comercios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de cuentas corrientes para comercios</h1>",
+      "textLength": 2290
+    },
+    {
+      "url": "https://tiendubi.com/comercios/cuentas-corrientes",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/cuentas-corrientes",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/cuentas-corrientes/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/cuentas-corrientes\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de cuentas corrientes para comercios | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de cuentas corrientes para comercios</h1>",
+      "textLength": 2290
+    },
+    {
+      "url": "https://tiendubi.com/comercios/gestion-de-pedidos",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/gestion-de-pedidos",
+          301
+        ],
+        [
+          "https://tiendubi.com/comercios/gestion-de-pedidos/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/gestion-de-pedidos\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión de pedidos | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión de pedidos</h1>",
+      "textLength": 2288
+    },
+    {
+      "url": "https://tiendubi.com/soluciones/empresas/",
+      "chain": [
+        [
+          "https://tiendubi.com/soluciones/empresas/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/soluciones/empresas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software a medida y automatización para empresas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c3650462510>Software a medida para <em _ngcontent-ng-c3650462510>tu empresa.</em></h1>",
+      "textLength": 6130
+    },
+    {
+      "url": "https://tiendubi.com/comercios/gestion-de-pedidos/",
+      "chain": [
+        [
+          "https://tiendubi.com/comercios/gestion-de-pedidos/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/comercios/gestion-de-pedidos\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Sistema de gestión de pedidos | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1168062987>Sistema de gestión de pedidos</h1>",
+      "textLength": 2288
+    },
+    {
+      "url": "https://tiendubi.com/robots.txt",
+      "chain": [
+        [
+          "https://tiendubi.com/robots.txt",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": null,
+      "robots": null,
+      "x": null,
+      "title": null,
+      "h1": null,
+      "textLength": 156,
+      "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /panel\nDisallow: /auth\nDisallow: /reset-password\nDisallow: /mercadopago/callback\n\nSitemap: https://tiendubi.com/sitemap.xml\n"
+    },
+    {
+      "url": "https://tiendubi.com/soluciones/empresas",
+      "chain": [
+        [
+          "https://tiendubi.com/soluciones/empresas",
+          301
+        ],
+        [
+          "https://tiendubi.com/soluciones/empresas/",
+          200
+        ]
+      ],
+      "sitemap": true,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/soluciones/empresas\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Software a medida y automatización para empresas | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c3650462510>Software a medida para <em _ngcontent-ng-c3650462510>tu empresa.</em></h1>",
+      "textLength": 6130
+    },
+    {
+      "url": "https://www.tiendubi.com/",
+      "chain": [
+        [
+          "https://www.tiendubi.com/",
+          301
+        ],
+        [
+          "https://tiendubi.com/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Tiendubi | Sistemas de gestión y ventas online para negocios</title>",
+      "h1": "<h1 _ngcontent-ng-c3792040949>Sistemas de gestión y <span _ngcontent-ng-c3792040949>soluciones digitales</span> para tu negocio.</h1>",
+      "textLength": 2596
+    },
+    {
+      "url": "https://tiendubi.com/landing",
+      "chain": [
+        [
+          "https://tiendubi.com/landing",
+          302
+        ],
+        [
+          "https://tiendubi.com/ventas-online",
+          301
+        ],
+        [
+          "https://tiendubi.com/ventas-online/",
+          200
+        ]
+      ],
+      "sitemap": false,
+      "canonical": "<link rel=\"canonical\" href=\"https://tiendubi.com/ventas-online\">",
+      "robots": "<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">",
+      "x": null,
+      "title": "<title>Vendé por Instagram y WhatsApp con Mercado Pago | Tiendubi</title>",
+      "h1": "<h1 _ngcontent-ng-c1711874128 class=\"mt-6 max-w-[13ch] font-display text-5xl font-semibold leading-[1.04] text-balance sm:text-6xl\"> Vendé por Instagram y WhatsApp desde un solo link. </h1>",
+      "textLength": 5364
+    }
+  ]
+}

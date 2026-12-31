@@ -1,4 +1,4 @@
-import { sectorNames, featureNames } from './sector-paths';
+import { shop, sectorNames, featureNames } from './seo-pages';
 import { afterNextRender, Component, DOCUMENT, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { commerce } from './commerce.config';
@@ -80,8 +80,8 @@ export class CommerceComponent {
       const id = route.snapshot.fragment;
       if (id) doc.getElementById(id)?.scrollIntoView({ block: 'start' });
     });
-    const title = 'Sistema de Gestión para Comercios | Stock, Ventas y Caja | Tiendubi';
-    const description = 'Controlá ventas, stock, caja, pedidos y ganancias desde tu computadora o celular. Conocé el sistema online para comercios y distribuidoras en Argentina.';
+    const title = shop.title;
+    const description = shop.description;
     const image = {
       url: 'https://tiendubi.com/comercios-media/social.jpg',
       alt: 'Punto de venta de Tiendubi Comercio con productos, carrito y medios de cobro',

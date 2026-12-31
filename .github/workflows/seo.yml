@@ -1,0 +1,58 @@
+name: SEO Tiendubi
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 10 * * *'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: capturar-front
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: capturar-front/package-lock.json
+      - run: npm ci
+      - run: npm run build:verified
+      - run: npm run test:ci
+
+  production:
+    if: github.event_name != 'pull_request'
+    needs: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Esperar la publicación del commit
+        if: github.event_name == 'push'
+        run: |
+          for i in {1..40}; do
+            version=$(curl -fsS --max-time 10 "https://tiendubi.com/seo-version.txt?sha=$EXPECTED_SHA&attempt=$i" || true)
+            if [[ "$version" == "$EXPECTED_SHA" ]]; then break; fi
+            sleep 15
+          done
+      - run: npm run seo:production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-report
+          path: capturar-front/seo-report.json

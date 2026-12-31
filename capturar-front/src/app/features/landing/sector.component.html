@@ -5,7 +5,7 @@
 </header>
 <main>
   <nav class="crumbs" aria-label="Ruta de navegación">
-    <a href="/">Inicio</a> / <a href="/comercios">Comercio</a> / <span aria-current="page">{{ names[id] }}</span>
+    <a href="/">Inicio</a> / <a href="/comercios/">Comercio</a> / <span aria-current="page">{{ names[id] }}</span>
   </nav>
   <section class="hero">
     <div>
@@ -51,14 +51,14 @@
     <nav class="related" aria-label="Funciones relacionadas">
       <strong>Para completar esta operación</strong>
       @for (key of page.related; track key) {
-        <a [href]="'/comercios/' + key">{{ names[key] }} →</a>
+        <a [href]="'/comercios/' + key + '/'">{{ names[key] }} →</a>
       }
     </nav>
     @if (related.length) {
       <nav class="related" aria-label="Ejemplos por rubro">
         <strong>Ejemplos por rubro</strong>
         @for (key of related; track key) {
-          <a [href]="'/comercios/' + key">{{ names[key] }}</a>
+          <a [href]="'/comercios/' + key + '/'">{{ names[key] }}</a>
         }
       </nav>
     }
@@ -81,9 +81,9 @@
   </section>
 </main>
 <footer>
-  <a href="/comercios">← Tiendubi Comercio</a>
-  <a href="/comercios#precio" landingAction="plans" placement="footer">Ver planes</a>
-  <a href="/soluciones/empresas">Tiendubi Empresas</a>
+  <a href="/comercios/">← Tiendubi Comercio</a>
+  <a href="/comercios/#precio" landingAction="plans" placement="footer">Ver planes</a>
+  <a href="/soluciones/empresas/">Tiendubi Empresas</a>
 </footer>
 <dialog #viewer [attr.aria-label]="selected[1]">
   <button (click)="viewer.close()">Cerrar ×</button>

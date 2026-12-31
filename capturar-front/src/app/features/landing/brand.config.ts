@@ -1,3 +1,4 @@
+import { home, shop, sales, business } from './seo-pages';
 /**
  * Configuración central de marca y soluciones de Tiendubi.
  *
@@ -7,7 +8,7 @@
  */
 export const brand = {
   name: 'Tiendubi',
-  url: 'https://tiendubi.com/',
+  url: home.url,
   logo: 'https://tiendubi.com/tiendubi-icon.svg',
   ogImage: 'https://tiendubi.com/tiendubi-og.png',
   language: 'es-AR',
@@ -17,9 +18,8 @@ export const brand = {
   phoneDisplay: '+54 9 351 773-4881',
   phone: '+5493517734881',
   developer: 'Techargy',
-  homeTitle: 'Tiendubi | Sistemas de gestión y ventas online para negocios',
-  homeDescription:
-    'Soluciones para gestionar comercios, controlar ventas y stock, administrar finanzas y alquileres, vender online y digitalizar tu empresa.'
+  homeTitle: home.title,
+  homeDescription: home.description
 } as const;
 
 export const ordenApp = {
@@ -45,7 +45,7 @@ export const productSolutions: readonly ProductSolution[] = [
     key: 'comercios',
     heading: 'Sistema de gestión para comercios',
     icon: 'store',
-    href: '/comercios',
+    href: shop.path,
     external: false,
     provider: 'Tiendubi',
     detail:
@@ -84,7 +84,7 @@ export const productSolutions: readonly ProductSolution[] = [
     key: 'ventas-online',
     heading: 'Plataforma de ventas online',
     icon: 'shopping-bag',
-    href: '/ventas-online',
+    href: sales.path,
     external: false,
     provider: 'Tiendubi',
     detail:
@@ -97,7 +97,7 @@ export const productSolutions: readonly ProductSolution[] = [
     key: 'empresas',
     heading: 'Desarrollo de software para empresas',
     icon: 'code-2',
-    href: '/soluciones/empresas',
+    href: business.path,
     external: false,
     provider: 'Tiendubi',
     detail:

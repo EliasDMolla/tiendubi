@@ -1,3 +1,4 @@
+import { seoUrlProvider } from './seo-url-serializer';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -9,6 +10,7 @@ import { LandingPreloadingStrategy } from './landing-preloading.strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    seoUrlProvider,
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideClientHydration(),

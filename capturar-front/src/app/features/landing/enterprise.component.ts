@@ -1,3 +1,4 @@
+import { business } from './seo-pages';
 import { afterNextRender, Component, signal } from '@angular/core';
 import { LucideIconDirective } from '../../core/icons/lucide-icon.directive';
 import { brand } from './brand.config';
@@ -13,7 +14,7 @@ import { useLandingSeo } from './landing-seo';
   styleUrls: ['./commerce.component.css', './enterprise.component.css']
 })
 export class EnterpriseComponent {
-  readonly path = '/soluciones/empresas';
+  readonly path = business.path;
   readonly sectionPath = signal(this.path);
   readonly whatsapp = brand.whatsapp + '?text=' + encodeURIComponent(
     '¡Hola! Vi Tiendubi Empresas y quiero conversar sobre un sistema a medida para mi negocio.'
@@ -72,10 +73,10 @@ export class EnterpriseComponent {
   private openedAt = Date.now();
 
   constructor() {
-    const url = new URL(this.path, brand.url).href;
-    const description = 'Desarrollamos sistemas web a medida para empresas en Argentina. Conectá pedidos, producción, logística y atención al cliente. Solicitá una propuesta.';
+    const url = business.url;
+    const description = business.description;
     useLandingSeo({
-      url, description, title: 'Software a medida y automatización para empresas | Tiendubi',
+      url, description, title: business.title,
       image: { url: brand.url + 'empresas.webp', width: 1200, height: 800, type: 'image/webp', alt: 'Equipo de taller revisando una orden de trabajo en una tablet' },
       schema: {
         '@context': 'https://schema.org', '@type': 'Service', name: 'Tiendubi Empresas',

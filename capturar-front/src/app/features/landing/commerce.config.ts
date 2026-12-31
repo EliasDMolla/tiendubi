@@ -1,3 +1,4 @@
+import { shop } from './seo-pages';
 const system = 'https://ordenapp.ar/admin/auth';
 const whatsapp = 'https://wa.me/5493517734881';
 
@@ -10,7 +11,7 @@ export const commerce = {
     ['dashboard', 'Reportes', 'Compará ingresos, costos y ganancias estimadas del período.'],
     ['cuenta-publica', 'Consulta pública', 'Compartí fotos, nombres y precios por enlace o QR sin mostrar costos, stock ni proveedores.']
   ],
-  url: 'https://tiendubi.com/comercios',
+  url: shop.url,
   login: system + '/login?mode=commerce',
   trial: system + '/register?mode=commerce',
   monthlyPrice: 14999,
